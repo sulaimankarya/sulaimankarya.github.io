@@ -3,28 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cetak Struk - Sulaiman Karya</title>
+  <title>Kasir & Cetak Struk - Sulaiman Karya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: #edf2ef;
       color: #1f2937;
-      padding: 18px 14px 40px;
+      padding: 16px 14px 48px;
     }
 
-    .wrap {
-      max-width: 420px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 440px; margin: 0 auto; }
 
     .top-bar {
       display: flex;
@@ -33,11 +26,7 @@
       margin-bottom: 14px;
     }
 
-    .top-bar h1 {
-      font-size: 18px;
-      font-weight: 800;
-      color: #065f46;
-    }
+    .top-bar h1 { font-size: 18px; font-weight: 800; color: #065f46; }
 
     .back-link {
       text-decoration: none;
@@ -50,8 +39,7 @@
       border: 1px solid #a7f3d0;
     }
 
-    /* PANEL PENGATURAN ADMIN (ONGKIR & STATUS) */
-    .admin-panel {
+    .card {
       background: #ffffff;
       border-radius: 14px;
       padding: 14px;
@@ -60,22 +48,68 @@
       border: 1px solid #d1fae5;
     }
 
-    .admin-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .paste-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .field label {
-      display: block;
+    .paste-header label { font-size: 13px; font-weight: 800; color: #065f46; }
+
+    .btn-paste {
+      font-family: inherit;
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      font-family: inherit;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
-      color: #374151;
-      margin-bottom: 4px;
+      cursor: pointer;
     }
 
-    .field input,
-    .field select {
+    textarea#waInput {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      resize: vertical;
+      min-height: 92px;
+      outline: none;
+      line-height: 1.4;
+    }
+
+    textarea#waInput:focus { border-color: #059669; }
+
+    .parse-status {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+    }
+    .parse-status.ok { color: #059669; }
+    .parse-status.err { color: #dc2626; }
+
+    .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    .field input, .field select {
       width: 100%;
       font-family: inherit;
       font-size: 14px;
@@ -84,19 +118,14 @@
       border-radius: 9px;
       outline: none;
     }
+    .field input:focus, .field select:focus { border-color: #059669; }
 
-    .field input:focus,
-    .field select:focus {
-      border-color: #059669;
-    }
-
-    /* PRATINJAU KERTAS STRUK 58MM */
     .receipt-paper {
       background: #ffffff;
       border-radius: 12px;
-      padding: 18px 14px;
+      padding: 16px 12px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-top: 6px solid #059669;
     }
 
@@ -111,12 +140,20 @@
       width: fit-content;
     }
 
-    /* TOMBOL AKSI */
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .sheet-badge {
+      display: none;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
+    .sheet-badge.saved { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .sheet-badge.saving { display: block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .sheet-badge.warn { display: block; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+
+    .btn-group { display: flex; flex-direction: column; gap: 10px; }
 
     .btn {
       font-family: inherit;
@@ -127,10 +164,6 @@
       font-weight: 700;
       cursor: pointer;
       border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
 
     .btn-primary {
@@ -143,76 +176,49 @@
       background: #ffffff;
       color: #065f46;
       border: 1.5px solid #059669;
+      font-size: 14px;
+      padding: 12px;
     }
 
     .btn-light {
       background: #e5e7eb;
       color: #374151;
-      font-size: 13.5px;
+      font-size: 13px;
       padding: 11px;
     }
 
-    .info-tip {
-      margin-top: 14px;
-      font-size: 12px;
-      color: #4b5563;
-      line-height: 1.5;
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px dashed #cbd5e1;
-    }
-
-    .empty-box {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 28px 18px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-    }
-
-    .empty-box p {
-      font-size: 14px;
-      color: #4b5563;
-      margin: 10px 0 16px;
-      line-height: 1.5;
-    }
-
-    /* FORMAT CETAK BROWSER / PDF */
     @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .wrap {
-        max-width: 58mm;
-        margin: 0;
-      }
-      .receipt-paper {
-        box-shadow: none;
-        border: none;
-        padding: 0;
-        margin: 0;
-      }
-      .receipt-pre {
-        font-size: 11px;
-      }
+      body { background: #ffffff; padding: 0; }
+      .no-print { display: none !important; }
+      .wrap { max-width: 58mm; margin: 0; }
+      .receipt-paper { box-shadow: none; border: none; padding: 0; margin: 0; }
+      .receipt-pre { font-size: 11px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top-bar no-print">
-      <h1>Cetak Struk Admin</h1>
+      <h1>Kasir & Struk Admin</h1>
       <a href="index.html" class="back-link">Ke Katalog</a>
     </div>
 
-    <!-- KONTEN JIKA DATA PESANAN ADA -->
+    <!-- KOTAK TEMPEL CHAT WA -->
+    <div class="card no-print">
+      <div class="paste-header">
+        <label for="waInput">1. Tempel Pesanan dari WA</label>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-paste" onclick="pasteFromClipboard()">Tempel Chat WA</button>
+          <button type="button" class="btn-clear" onclick="clearOrder()">Hapus</button>
+        </div>
+      </div>
+      <textarea id="waInput" placeholder="Salin pesan pesanan di WA lalu tekan tombol hijau 'Tempel Chat WA' di atas (atau tempel manual di sini)..." oninput="parseWhatsAppText()"></textarea>
+      <div id="parseStatus" class="parse-status">Menunggu tempelan pesan pesanan dari WhatsApp...</div>
+    </div>
+
+    <!-- AREA STRUK & CETAK -->
     <div id="receiptSection" style="display: none;">
-      <div class="admin-panel no-print">
+      <div class="card no-print">
         <div class="admin-row">
           <div class="field">
             <label for="ongkirInput">Ongkir (Rp)</label>
@@ -222,61 +228,45 @@
             <label for="statusSelect">Status Bayar</label>
             <select id="statusSelect" onchange="renderReceipt()">
               <option value="LUNAS">LUNAS</option>
-              <option value="COD / BAYAR DI TEMPAT">COD</option>
+              <option value="COD">COD</option>
               <option value="BELUM BAYAR">BELUM BAYAR</option>
             </select>
           </div>
         </div>
       </div>
 
+      <div id="sheetBadge" class="sheet-badge no-print"></div>
+
       <div class="receipt-paper">
         <pre class="receipt-pre" id="receiptPreview"></pre>
       </div>
 
       <div class="btn-group no-print">
-        <button class="btn btn-primary" onclick="printWithRawBT()">
-          Cetak ke Printer Bluetooth (RawBT)
+        <button class="btn btn-primary" onclick="printAndSave()">
+          Cetak Struk (RawBT) & Simpan Rekap
         </button>
-        <button class="btn btn-secondary" onclick="copyReceiptText()">
-          Salin Teks Struk (Untuk App Lain)
+        <button class="btn btn-secondary" onclick="saveOnlyToSheet()">
+          Simpan ke Google Sheets Saja (Tanpa Cetak)
         </button>
         <button class="btn btn-light" onclick="window.print()">
           Cetak Lewat Browser / Simpan PDF
         </button>
       </div>
-
-      <div class="info-tip no-print">
-        <strong>Tips:</strong> Pastikan aplikasi <strong>RawBT</strong> (Play Store) sudah terpasang di HP Android dan terhubung ke printer Bluetooth 58mm kamu.
-      </div>
-    </div>
-
-    <!-- KONTEN JIKA HALAMAN DIBUKA TANPA LINK PESANAN -->
-    <div id="emptySection" class="empty-box" style="display: none;">
-      <h2>Belum Ada Data Pesanan</h2>
-      <p>Halaman ini otomatis terisi ketika admin mengetuk link struk dari chat WhatsApp pelanggan. Kamu bisa menekan tombol di bawah untuk mengetes hasil cetak ke printer Bluetooth.</p>
-      <button class="btn btn-primary" onclick="loadSampleOrder()">
-        Coba Struk Contoh (Tes Printer)
-      </button>
     </div>
   </div>
 
   <script>
-    const LEBAR_KERTAS = 32; // Standar kertas thermal 58mm (32 karakter)
+    /* ============================================================
+       TEMPEL URL GOOGLE APPS SCRIPT KAMU DI BAWAH INI
+       Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+       ============================================================ */
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec";
+
+    const LEBAR_KERTAS = 32; // Standar thermal 58mm
     let currentOrder = null;
     let plainReceiptText = "";
+    let alreadySaved = false;
 
-    function decodeOrderData(str) {
-      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
-      while (b64.length % 4) b64 += "=";
-      const binary = atob(b64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
-      return JSON.parse(new TextDecoder().decode(bytes));
-    }
-
-    // Bersihkan karakter non-ASCII agar printer murah tidak mencetak simbol aneh
     function safeAscii(text) {
       return String(text || "")
         .replace(/×/g, "x")
@@ -285,9 +275,7 @@
         .replace(/[^\x20-\x7E]/g, "");
     }
 
-    function formatAngka(num) {
-      return Number(num || 0).toLocaleString("id-ID");
-    }
+    function formatAngka(num) { return Number(num || 0).toLocaleString("id-ID"); }
 
     function centerText(text) {
       const clean = safeAscii(text);
@@ -297,8 +285,7 @@
     }
 
     function leftRight(left, right) {
-      const l = safeAscii(left);
-      const r = safeAscii(right);
+      const l = safeAscii(left), r = safeAscii(right);
       const space = LEBAR_KERTAS - l.length - r.length;
       if (space >= 1) return l + " ".repeat(space) + r;
       return l + "\n" + " ".repeat(Math.max(0, LEBAR_KERTAS - r.length)) + r;
@@ -308,7 +295,6 @@
       const words = safeAscii(text).split(/\s+/);
       const lines = [];
       let line = prefix;
-
       words.forEach(word => {
         if ((line + (line.length > prefix.length ? " " : "") + word).length <= LEBAR_KERTAS) {
           line += (line.length > prefix.length ? " " : "") + word;
@@ -321,14 +307,111 @@
       return lines.join("\n");
     }
 
-    function formatWaktu(ts) {
-      const d = ts ? new Date(ts) : new Date();
+    function formatWaktu(d) {
       const tgl = String(d.getDate()).padStart(2, "0");
       const bln = String(d.getMonth() + 1).padStart(2, "0");
       const thn = d.getFullYear();
       const jam = String(d.getHours()).padStart(2, "0");
       const mnt = String(d.getMinutes()).padStart(2, "0");
       return `${tgl}/${bln}/${thn} ${jam}:${mnt}`;
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text) {
+          alert("Clipboard kosong. Salin dulu pesan pesanan dari WhatsApp.");
+          return;
+        }
+        document.getElementById("waInput").value = text;
+        parseWhatsAppText();
+      } catch (err) {
+        alert("Browser memblokir tempel otomatis. Ketuk tahan di kotak teks di bawah lalu pilih 'Tempel / Paste'.");
+      }
+    }
+
+    function clearOrder() {
+      document.getElementById("waInput").value = "";
+      document.getElementById("ongkirInput").value = 0;
+      document.getElementById("receiptSection").style.display = "none";
+      document.getElementById("parseStatus").className = "parse-status";
+      document.getElementById("parseStatus").textContent = "Menunggu tempelan pesan pesanan dari WhatsApp...";
+      setSheetBadge("", "");
+      currentOrder = null;
+      alreadySaved = false;
+    }
+
+    function setSheetBadge(type, msg) {
+      const el = document.getElementById("sheetBadge");
+      el.className = "sheet-badge no-print" + (type ? " " + type : "");
+      el.textContent = msg;
+    }
+
+    // Membaca teks chat WhatsApp dari pelanggan secara otomatis
+    function parseWhatsAppText() {
+      const raw = document.getElementById("waInput").value;
+      const statusEl = document.getElementById("parseStatus");
+      alreadySaved = false;
+      setSheetBadge("", "");
+
+      if (!raw.trim()) {
+        document.getElementById("receiptSection").style.display = "none";
+        statusEl.className = "parse-status";
+        statusEl.textContent = "Menunggu tempelan pesan pesanan dari WhatsApp...";
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/);
+      const items = [];
+      let nama = "", metode = "Diantar Kurir", alamat = "", catatan = "";
+
+      lines.forEach(line => {
+        const clean = line.trim().replace(/^\*+|\*+$/g, "").trim();
+
+        // Pola item: "1. Bakso Sapi Super (1/2 Kg) (2x) = Rp 110.000"
+        const itemMatch = clean.match(/^\d+\.\s+(.+)\s+\((\d+)x\)\s*=\s*Rp\s*([\d.,]+)/i);
+        if (itemMatch) {
+          const namaItem = itemMatch[1].trim();
+          const qty = parseInt(itemMatch[2], 10);
+          const subtotal = parseInt(itemMatch[3].replace(/\D/g, ""), 10);
+          const hargaSatuan = qty > 0 ? Math.round(subtotal / qty) : subtotal;
+          items.push({ nama: namaItem, qty, harga: hargaSatuan, subtotal });
+          return;
+        }
+
+        const namaMatch = clean.match(/^Nama\s*:\s*(.+)/i);
+        if (namaMatch) { nama = namaMatch[1].trim(); return; }
+
+        const metodeMatch = clean.match(/^Pengambilan\s*:\s*(.+)/i);
+        if (metodeMatch) { metode = metodeMatch[1].trim(); return; }
+
+        const alamatMatch = clean.match(/^Alamat\s*:\s*(.+)/i);
+        if (alamatMatch) { alamat = alamatMatch[1].trim(); return; }
+
+        const catatanMatch = clean.match(/^Catatan\s*:\s*(.+)/i);
+        if (catatanMatch) { catatan = catatanMatch[1].trim(); return; }
+      });
+
+      if (items.length === 0) {
+        document.getElementById("receiptSection").style.display = "none";
+        statusEl.className = "parse-status err";
+        statusEl.textContent = "Format pesanan belum terbaca. Pastikan menyalin seluruh isi pesan pesanan dari WA.";
+        return;
+      }
+
+      currentOrder = {
+        tanggal: formatWaktu(new Date()),
+        nama: nama || "Pelanggan",
+        metode,
+        alamat,
+        catatan,
+        items
+      };
+
+      statusEl.className = "parse-status ok";
+      statusEl.textContent = `Berhasil terbaca: ${items.length} jenis produk atas nama ${currentOrder.nama}.`;
+      document.getElementById("receiptSection").style.display = "block";
+      renderReceipt();
     }
 
     function renderReceipt() {
@@ -342,7 +425,6 @@
       let subtotal = 0;
       let lines = [];
 
-      // HEADER STRUK
       lines.push(centerText("PENGGILINGAN DAGING"));
       lines.push(centerText("SULAIMAN KARYA"));
       lines.push(centerText("Pasar Kebon Roek"));
@@ -350,35 +432,22 @@
       lines.push(centerText("WA: 0822-2777-6877"));
       lines.push(garisTebal);
 
-      // INFO PEMESAN
-      lines.push(leftRight("Tgl:", formatWaktu(currentOrder.t)));
-      lines.push(wrapText(currentOrder.n, "Nama: "));
-      lines.push(wrapText(currentOrder.m, "Ambil: "));
-      if (currentOrder.a) {
-        lines.push(wrapText(currentOrder.a, "Alamat: "));
-      }
-      if (currentOrder.c) {
-        lines.push(wrapText(currentOrder.c, "Catatan: "));
-      }
+      lines.push(leftRight("Tgl:", currentOrder.tanggal));
+      lines.push(wrapText(currentOrder.nama, "Nama: "));
+      lines.push(wrapText(currentOrder.metode, "Ambil: "));
+      if (currentOrder.alamat) lines.push(wrapText(currentOrder.alamat, "Alamat: "));
+      if (currentOrder.catatan) lines.push(wrapText(currentOrder.catatan, "Catatan: "));
       lines.push(garis);
 
-      // DAFTAR ITEM
-      (currentOrder.i || []).forEach(item => {
-        const nama = item[0];
-        const qty = Number(item[1]);
-        const harga = Number(item[2]);
-        const totalItem = qty * harga;
-        subtotal += totalItem;
-
-        lines.push(wrapText(nama));
-        lines.push(leftRight(`  ${qty} x ${formatAngka(harga)}`, formatAngka(totalItem)));
+      currentOrder.items.forEach(item => {
+        subtotal += item.subtotal;
+        lines.push(wrapText(item.nama));
+        lines.push(leftRight(`  ${item.qty} x ${formatAngka(item.harga)}`, formatAngka(item.subtotal)));
       });
 
       lines.push(garis);
       lines.push(leftRight("Subtotal", "Rp " + formatAngka(subtotal)));
-      if (ongkir > 0) {
-        lines.push(leftRight("Ongkir", "Rp " + formatAngka(ongkir)));
-      }
+      if (ongkir > 0) lines.push(leftRight("Ongkir", "Rp " + formatAngka(ongkir)));
       lines.push(garisTebal);
       lines.push(leftRight("TOTAL", "Rp " + formatAngka(subtotal + ongkir)));
       lines.push(leftRight("Status", status));
@@ -386,62 +455,71 @@
       lines.push(centerText("Terima kasih telah berbelanja!"));
       lines.push(centerText("100% HALAL & SEGAR"));
 
+      currentOrder.subtotal = subtotal;
+      currentOrder.ongkir = ongkir;
+      currentOrder.total = subtotal + ongkir;
+      currentOrder.status = status;
+
       plainReceiptText = lines.join("\n");
       document.getElementById("receiptPreview").textContent = plainReceiptText;
     }
 
-    // Kirim perintah cetak ESC/POS ke aplikasi RawBT di Android
-    function printWithRawBT() {
-      if (!plainReceiptText) return;
-      const ESC_INIT = "\x1B\x40"; // Reset printer
-      const FEED_PAPER = "\n\n\n\n"; // Gulung kertas ke atas agar mudah disobek
-      const escPosPayload = ESC_INIT + plainReceiptText + FEED_PAPER;
-      const base64Data = btoa(escPosPayload);
-      window.location.href = "rawbt:base64," + base64Data;
-    }
-
-    function copyReceiptText() {
-      if (!plainReceiptText) return;
-      navigator.clipboard.writeText(plainReceiptText).then(() => {
-        alert("Teks struk berhasil disalin! Silakan tempel di aplikasi printer kamu.");
-      }).catch(() => {
-        alert("Gagal menyalin otomatis. Silakan blok teks struk di atas lalu salin manual.");
-      });
-    }
-
-    function loadSampleOrder() {
-      currentOrder = {
-        n: "Budi Santoso (Tes)",
-        m: "Diantar Kurir",
-        a: "Jl. Pejanggik No 12 sebelah apotek",
-        c: "Tolong dipisah plastiknya",
-        t: Date.now(),
-        i: [
-          ["Bakso Sapi Super (1/2 Kg)", 2, 55000],
-          ["Bumbu Bakso", 2, 7500]
-        ]
-      };
-      document.getElementById("emptySection").style.display = "none";
-      document.getElementById("receiptSection").style.display = "block";
-      renderReceipt();
-    }
-
-    // Baca data dari URL saat halaman dibuka
-    (function init() {
-      const params = new URLSearchParams(window.location.search);
-      const dataParam = params.get("d");
-      if (dataParam) {
-        try {
-          currentOrder = decodeOrderData(dataParam);
-          document.getElementById("receiptSection").style.display = "block";
-          renderReceipt();
-          return;
-        } catch (err) {
-          console.error("Data struk tidak valid:", err);
-        }
+    async function sendToGoogleSheets() {
+      if (!currentOrder) return false;
+      if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL.includes("TEMPEL_URL")) {
+        setSheetBadge("warn", "URL Google Sheets belum diisi di kode struk.html (struk tetap bisa dicetak).");
+        return false;
       }
-      document.getElementById("emptySection").style.display = "block";
-    })();
+      if (alreadySaved) return true;
+
+      setSheetBadge("saving", "Menyimpan rekap ke Google Sheets...");
+      const rincianRingkas = currentOrder.items
+        .map(it => `${it.nama} (${it.qty}x)`)
+        .join(", ");
+
+      const payload = {
+        tanggal: currentOrder.tanggal,
+        nama: currentOrder.nama,
+        metode: currentOrder.metode,
+        alamat: currentOrder.alamat || "-",
+        rincian: rincianRingkas,
+        subtotal: currentOrder.subtotal,
+        ongkir: currentOrder.ongkir,
+        total: currentOrder.total,
+        status: currentOrder.status
+      };
+
+      try {
+        await fetch(GOOGLE_SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        alreadySaved = true;
+        setSheetBadge("saved", "Tersimpan otomatis di Google Sheets ✓");
+        return true;
+      } catch (err) {
+        setSheetBadge("warn", "Gagal kirim ke Google Sheets (cek koneksi internet).");
+        return false;
+      }
+    }
+
+    async function printAndSave() {
+      if (!plainReceiptText) return;
+      await sendToGoogleSheets();
+
+      const ESC_INIT = "\x1B\x40";
+      const FEED_PAPER = "\n\n\n\n";
+      const base64Data = btoa(ESC_INIT + plainReceiptText + FEED_PAPER);
+
+      // Intent resmi RawBT agar Chrome Android langsung mencetak isi pesanan
+      window.location.href = "intent:base64," + base64Data + "#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;";
+    }
+
+    async function saveOnlyToSheet() {
+      await sendToGoogleSheets();
+    }
   </script>
 </body>
 </html>
