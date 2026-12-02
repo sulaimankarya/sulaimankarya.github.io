@@ -107,6 +107,7 @@
     .parse-status.err { color: #dc2626; }
 
     .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-full { margin-top: 10px; }
 
     .field label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 4px; }
     .field input, .field select {
@@ -164,12 +165,20 @@
       font-weight: 700;
       cursor: pointer;
       border: none;
+      transition: background 0.2s ease, transform 0.1s ease;
     }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: linear-gradient(135deg, #065f46, #059669);
       color: #ffffff;
       box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+    }
+
+    .btn-courier {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
     }
 
     .btn-secondary {
@@ -233,6 +242,11 @@
             </select>
           </div>
         </div>
+
+        <div class="field field-full">
+          <label for="hpInput">No. HP Pembeli (Untuk Kurir & Struk)</label>
+          <input type="tel" id="hpInput" placeholder="Contoh: 081234567890" oninput="renderReceipt()" />
+        </div>
       </div>
 
       <div id="sheetBadge" class="sheet-badge no-print"></div>
@@ -244,6 +258,9 @@
       <div class="btn-group no-print">
         <button class="btn btn-primary" onclick="printAndSave()">
           Cetak Struk (RawBT) & Simpan Rekap
+        </button>
+        <button id="btnCopyCourier" class="btn btn-courier" onclick="copyCourierFormat()">
+          Salin Format WA Kurir Lokal
         </button>
         <button class="btn btn-secondary" onclick="saveOnlyToSheet()">
           Simpan ke Google Sheets Saja (Tanpa Cetak)
@@ -257,10 +274,15 @@
 
   <script>
     /* ============================================================
-       TEMPEL URL GOOGLE APPS SCRIPT KAMU DI BAWAH INI
-       Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+       PENGATURAN GOOGLE SHEETS & ALAMAT PENGAMBILAN KURIR
        ============================================================ */
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec";
+
+    const ALAMAT_AMBIL_KURIR =
+      "Toko Cute (Toko Boneka)\n" +
+      "Ruko Griya Pesona Rinjani A5\n" +
+      "Jl Adi Sucipto, Barat Bandara Selaparang\n" +
+      "(Depan Penny Barbershop)";
 
     const LEBAR_KERTAS = 32; // Standar thermal 58mm
     let currentOrder = null;
@@ -333,6 +355,7 @@
     function clearOrder() {
       document.getElementById("waInput").value = "";
       document.getElementById("ongkirInput").value = 0;
+      document.getElementById("hpInput").value = "";
       document.getElementById("receiptSection").style.display = "none";
       document.getElementById("parseStatus").className = "parse-status";
       document.getElementById("parseStatus").textContent = "Menunggu tempelan pesan pesanan dari WhatsApp...";
@@ -347,7 +370,6 @@
       el.textContent = msg;
     }
 
-    // Membaca teks chat WhatsApp dari pelanggan secara otomatis
     function parseWhatsAppText() {
       const raw = document.getElementById("waInput").value;
       const statusEl = document.getElementById("parseStatus");
@@ -363,12 +385,11 @@
 
       const lines = raw.split(/\r?\n/);
       const items = [];
-      let nama = "", metode = "Diantar Kurir", alamat = "", catatan = "";
+      let nama = "", hp = "", metode = "Diantar Kurir", alamat = "", catatan = "";
 
       lines.forEach(line => {
         const clean = line.trim().replace(/^\*+|\*+$/g, "").trim();
 
-        // Pola item: "1. Bakso Sapi Super (1/2 Kg) (2x) = Rp 110.000"
         const itemMatch = clean.match(/^\d+\.\s+(.+)\s+\((\d+)x\)\s*=\s*Rp\s*([\d.,]+)/i);
         if (itemMatch) {
           const namaItem = itemMatch[1].trim();
@@ -381,6 +402,9 @@
 
         const namaMatch = clean.match(/^Nama\s*:\s*(.+)/i);
         if (namaMatch) { nama = namaMatch[1].trim(); return; }
+
+        const hpMatch = clean.match(/^(?:No\.?\s*HP|HP|WhatsApp|WA)\s*:\s*(.+)/i);
+        if (hpMatch) { hp = hpMatch[1].trim(); return; }
 
         const metodeMatch = clean.match(/^Pengambilan\s*:\s*(.+)/i);
         if (metodeMatch) { metode = metodeMatch[1].trim(); return; }
@@ -398,6 +422,8 @@
         statusEl.textContent = "Format pesanan belum terbaca. Pastikan menyalin seluruh isi pesan pesanan dari WA.";
         return;
       }
+
+      document.getElementById("hpInput").value = hp;
 
       currentOrder = {
         tanggal: formatWaktu(new Date()),
@@ -421,16 +447,21 @@
       const garisTebal = "=".repeat(LEBAR_KERTAS);
       const ongkir = Math.max(0, parseInt(document.getElementById("ongkirInput").value, 10) || 0);
       const status = document.getElementById("statusSelect").value;
+      const hp = document.getElementById("hpInput").value.trim();
 
       let subtotal = 0;
       let lines = [];
 
       lines.push(centerText("PENGGILINGAN DAGING"));
       lines.push(centerText("SULAIMAN KARYA"));
+      lines.push(centerText("Pasar Kebon Roek"));
+      lines.push(centerText("Ruko Griya Pesona Rinjani A5"));
+      lines.push(centerText("WA: 0822-2777-6877"));
       lines.push(garisTebal);
 
       lines.push(leftRight("Tgl:", currentOrder.tanggal));
       lines.push(wrapText(currentOrder.nama, "Nama: "));
+      if (hp) lines.push(wrapText(hp, "No.HP: "));
       lines.push(wrapText(currentOrder.metode, "Ambil: "));
       if (currentOrder.alamat) lines.push(wrapText(currentOrder.alamat, "Alamat: "));
       if (currentOrder.catatan) lines.push(wrapText(currentOrder.catatan, "Catatan: "));
@@ -450,7 +481,7 @@
       lines.push(leftRight("Status", status));
       lines.push(garis);
       lines.push(centerText("Terima kasih telah berbelanja!"));
-  
+      
 
       currentOrder.subtotal = subtotal;
       currentOrder.ongkir = ongkir;
@@ -459,6 +490,64 @@
 
       plainReceiptText = lines.join("\n");
       document.getElementById("receiptPreview").textContent = plainReceiptText;
+    }
+
+    // Menyusun teks khusus untuk dikirim ke WhatsApp kurir lokal
+    function buildCourierText() {
+      if (!currentOrder) return "";
+      const hp = document.getElementById("hpInput").value.trim() || "-";
+      const alamat = currentOrder.alamat || "-";
+      const pesanan = currentOrder.items
+        .map(it => `${it.nama} (${it.qty}x)`)
+        .join(", ");
+      const status = document.getElementById("statusSelect").value;
+      const total = currentOrder.total || 0;
+
+      let infoBayar = status;
+      if (status === "COD") {
+        infoBayar = `COD (Rp ${formatAngka(total)})`;
+      } else if (status === "BELUM BAYAR") {
+        infoBayar = `BELUM BAYAR (Rp ${formatAngka(total)})`;
+      }
+
+      return (
+        `*Diambil di:*\n` +
+        `${ALAMAT_AMBIL_KURIR}\n\n` +
+        `*Dikirim Ke:*\n` +
+        `Nama: ${currentOrder.nama}\n` +
+        `Alamat: ${alamat}\n` +
+        `No.HP: ${hp}\n` +
+        `Pesanan: ${pesanan}\n\n` +
+        `Pembayaran: ${infoBayar}`
+      );
+    }
+
+    async function copyCourierFormat() {
+      const text = buildCourierText();
+      if (!text) return;
+
+      const btn = document.getElementById("btnCopyCourier");
+      const originalText = btn.textContent;
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      btn.textContent = "Format Kurir Tersalin! Siap Tempel ke WA ✓";
+      btn.style.background = "#16a34a";
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = "";
+      }, 2200);
     }
 
     async function sendToGoogleSheets() {
@@ -510,7 +599,6 @@
       const FEED_PAPER = "\n\n\n\n";
       const base64Data = btoa(ESC_INIT + plainReceiptText + FEED_PAPER);
 
-      // Intent resmi RawBT agar Chrome Android langsung mencetak isi pesanan
       window.location.href = "intent:base64," + base64Data + "#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;";
     }
 
