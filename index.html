@@ -247,7 +247,7 @@
       box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
     }
 
-    /* MENU */
+    /* MENU & STATUS STOK */
     .menu-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
     @media (min-width: 680px) { .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 
@@ -260,9 +260,26 @@
       box-shadow: var(--shadow);
       align-items: center;
       border: 1px solid rgba(6, 78, 59, 0.06);
+      transition: opacity 0.2s;
+    }
+
+    .menu-card.sold-out {
+      background: #f9fafb;
+      border-color: #e5e7eb;
+    }
+
+    .menu-card.sold-out .menu-img-wrap {
+      filter: grayscale(100%);
+      opacity: 0.7;
+    }
+
+    .menu-card.sold-out .menu-name,
+    .menu-card.sold-out .menu-price {
+      color: #9ca3af;
     }
 
     .menu-img-wrap {
+      position: relative;
       width: 92px;
       height: 92px;
       border-radius: 12px;
@@ -277,9 +294,38 @@
     }
 
     .menu-img-wrap img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; display: block; }
+
+    .sold-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.62);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
     .menu-detail { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; }
     .menu-name { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
-    .menu-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-bottom: 8px; }
+    .menu-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-bottom: 6px; }
+
+    .stock-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+    .stock-tag.ok { background: #ecfdf5; color: #047857; }
+    .stock-tag.low { background: #fef3c7; color: #b45309; }
+    .stock-tag.out { background: #fee2e2; color: #b91c1c; }
+
     .menu-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .menu-price { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
 
@@ -293,6 +339,18 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+    }
+
+    .btn-sold {
+      font-family: inherit;
+      background: #e5e7eb;
+      color: #6b7280;
+      border: 1px solid #d1d5db;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: not-allowed;
     }
 
     .qty-control {
@@ -320,7 +378,33 @@
       justify-content: center;
     }
 
+    .qty-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
     .qty-num { font-weight: 800; font-size: 14px; min-width: 18px; text-align: center; color: var(--primary-dark); }
+
+    /* LOADING & STATUS */
+    .loading-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3.5px solid #d1fae5;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* BAR KERANJANG */
     .cart-bar-wrap { position: fixed; bottom: 16px; left: 0; right: 0; padding: 0 18px; z-index: 30; display: none; }
@@ -416,7 +500,7 @@
     .photo-caption { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .photo-caption-title { font-weight: 700; font-size: 15px; }
     .photo-caption-price { color: var(--primary-dark); font-weight: 800; font-size: 14px; }
-    .empty-msg { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
+    .empty-msg { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
   </style>
 </head>
 <body>
@@ -482,7 +566,12 @@
   </div>
 
   <main class="content-wrap">
-    <div class="menu-grid" id="menuGrid"></div>
+    <div class="menu-grid" id="menuGrid">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        Memuat menu & stok terbaru...
+      </div>
+    </div>
   </main>
 
   <div class="cart-bar-wrap" id="cartBarWrap">
@@ -552,36 +641,57 @@
   </div>
 
   <script>
+    /* ============================================================
+       PENGATURAN TOKO & LINK GOOGLE SHEETS
+       Tempel URL Web App yang sama dengan struk.html di bawah ini:
+       ============================================================ */
     const NOMOR_WA_TOKO = "6282227776877";
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec";
 
-    const DAFTAR_MENU = [
-      { id: 1, name: "Bakso Sapi Super (1/2 Kg)", category: "Bakso 1/2 Kg", price: 55000, desc: "Bakso daging sapi kualitas super. Isi ±40–50 butir.", image: "bakso-halus.jpg", emoji: "🍲" },
-      { id: 2, name: "Bakso Istimewa (1/2 Kg)", category: "Bakso 1/2 Kg", price: 47500, desc: "Bakso daging sapi istimewa gurih. Isi ±40–50 butir.", image: "bakso-halus.jpg", emoji: "🍲" },
-      { id: 3, name: "Bakso Sapi Biasa (1/2 Kg)", category: "Bakso 1/2 Kg", price: 35000, desc: "Bakso sapi ekonomis cocok untuk harian/jualan. Isi ±40–50 butir.", image: "bakso-halus.jpg", emoji: "🍲" },
-      { id: 4, name: "Bakso Urat Sapi (1/2 Kg)", category: "Bakso 1/2 Kg", price: 52500, desc: "Bakso urat sapi tekstur kenyal & berurat. Isi ±40–50 butir.", image: "bakso-urat.jpg", emoji: "🥩" },
-      { id: 5, name: "Bakso Ayam Super (1/2 Kg)", category: "Bakso 1/2 Kg", price: 32500, desc: "Bakso daging ayam super lembut & gurih. Isi ±40–50 butir.", image: "bakso-ayam.jpg", emoji: "🍗" },
-      { id: 6, name: "Bakso Sapi Super (1 Kg)", category: "Bakso 1 Kg", price: 110000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Daging sapi kualitas super.", image: "bakso-halus.jpg", emoji: "🍲" },
-      { id: 7, name: "Bakso Istimewa (1 Kg)", category: "Bakso 1 Kg", price: 95000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Rasa gurih istimewa.", image: "bakso-halus.jpg", emoji: "🍲" },
-      { id: 8, name: "Bakso Sapi Biasa (1 Kg)", category: "Bakso 1 Kg", price: 70000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Pilihan hemat untuk keluarga.", image: "bakso-halus.jpg", emoji: "🍲" },
-      { id: 9, name: "Bakso Urat Sapi (1 Kg)", category: "Bakso 1 Kg", price: 105000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Tekstur urat mantap.", image: "bakso-urat.jpg", emoji: "🥩" },
-      { id: 10, name: "Bakso Ayam Super (1 Kg)", category: "Bakso 1 Kg", price: 65000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Daging ayam pilihan.", image: "bakso-ayam.jpg", emoji: "🍗" },
-      { id: 11, name: "Bumbu Bakso", category: "Lain-Lain", price: 7500, desc: "Bumbu kuah bakso praktis untuk takaran 1 liter air.", image: "bumbu-bakso.jpg", emoji: "🧂" },
-      { id: 12, name: "Tahu Goreng Pong (Rp 5.000)", category: "Lain-Lain", price: 5000, desc: "Isi 20 tahu goreng pong (varian ekonomis/kecil).", image: "tahu-pong.jpg", emoji: "🧈" },
-      { id: 13, name: "Tahu Goreng Pong (Rp 10.000)", category: "Lain-Lain", price: 10000, desc: "Isi 20 tahu goreng pong (varian besar).", image: "tahu-pong.jpg", emoji: "🧈" },
-      { id: 14, name: "Kulit Pangsit", category: "Lain-Lain", price: 5000, desc: "Harga per bungkus. Cocok untuk pangsit goreng atau kuah.", image: "kulit-pangsit.jpg", emoji: "🥟" },
-      { id: 15, name: "Adonan Serba Guna (500 gr)", category: "Lain-Lain", price: 37500, desc: "Adonan bakso/cilok keribo. Bisa untuk isian tahu, siomay, gorengan, dll.", image: "adonan-bakso.jpg", emoji: "🥣" }
-    ];
-
+    let DAFTAR_MENU = [];
     let activeCategory = "Semua";
     let cart = {};
 
-    function formatRupiah(angka) { return "Rp " + angka.toLocaleString("id-ID"); }
+    function formatRupiah(angka) { return "Rp " + Number(angka || 0).toLocaleString("id-ID"); }
+
+    function getStockInfo(item) {
+      const hasLimit = item.stock !== "" && item.stock !== null && item.stock !== undefined && !isNaN(Number(item.stock));
+      const maxStock = hasLimit ? Number(item.stock) : Infinity;
+      const isSoldOut = hasLimit && maxStock <= 0;
+      return { hasLimit, maxStock, isSoldOut };
+    }
+
+    // Ambil data produk langsung dari tab "Produk" di Google Sheets
+    async function loadProductsFromSheet() {
+      const grid = document.getElementById("menuGrid");
+
+      if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL.includes("TEMPEL_URL")) {
+        grid.innerHTML = `<div class="empty-msg">URL Google Sheets belum diisi di kode <strong>index.html</strong>.</div>`;
+        return;
+      }
+
+      try {
+        const res = await fetch(GOOGLE_SHEET_URL);
+        const json = await res.json();
+
+        if (json.status === "ok" && Array.isArray(json.data) && json.data.length > 0) {
+          DAFTAR_MENU = json.data;
+          renderCategories();
+          renderMenu();
+        } else {
+          grid.innerHTML = `<div class="empty-msg">Belum ada produk di tab <strong>Produk</strong> Google Sheets.</div>`;
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="empty-msg">Gagal memuat katalog. Pastikan koneksi internet aktif dan Apps Script sudah di-deploy ke versi baru.<br><br><button class="btn-add" onclick="loadProductsFromSheet()">Coba Lagi</button></div>`;
+      }
+    }
 
     function renderCategories() {
       const categories = ["Semua", ...new Set(DAFTAR_MENU.map(item => item.category))];
-      document.getElementById("categoryTabs").innerHTML = categories.map(cat => `
-        <button class="cat-btn ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${cat}')">${cat}</button>
-      `).join("");
+      document.getElementById("categoryTabs").innerHTML = categories.map(cat => {
+        const safeCat = cat.replace(/'/g, "\\'");
+        return `<button class="cat-btn ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${safeCat}')">${cat}</button>`;
+      }).join("");
     }
 
     function selectCategory(cat) { activeCategory = cat; renderCategories(); renderMenu(); }
@@ -600,26 +710,49 @@
       }
 
       grid.innerHTML = filtered.map(item => {
+        const { hasLimit, maxStock, isSoldOut } = getStockInfo(item);
         const qty = cart[item.id] || 0;
-        const imgContent = item.image
-          ? `<img src="${item.image}" alt="${item.name}" onclick="openPhotoModal(${item.id})" onerror="this.parentElement.innerHTML='${item.emoji}'">`
-          : item.emoji;
+        const safeEmoji = item.emoji || "🍲";
 
-        const actionBtn = qty === 0
-          ? `<button class="btn-add" onclick="updateCart(${item.id}, 1)">+ Tambah</button>`
-          : `<div class="qty-control">
-               <button class="qty-btn" onclick="updateCart(${item.id}, -1)">-</button>
-               <span class="qty-num">${qty}</span>
-               <button class="qty-btn" onclick="updateCart(${item.id}, 1)">+</button>
-             </div>`;
+        const imgTag = item.image
+          ? `<img src="${item.image}" alt="${item.name}" onclick="openPhotoModal(${item.id})" onerror="this.remove(); this.parentElement.insertAdjacentText('afterbegin','${safeEmoji}')">`
+          : safeEmoji;
+
+        const soldOverlay = isSoldOut ? `<div class="sold-overlay">SOLD OUT</div>` : "";
+
+        // Label stok
+        let stockBadge = "";
+        if (isSoldOut) {
+          stockBadge = `<span class="stock-tag out">Stok Habis</span>`;
+        } else if (hasLimit) {
+          const cls = maxStock <= 5 ? "low" : "ok";
+          stockBadge = `<span class="stock-tag ${cls}">Sisa stok: ${maxStock}</span>`;
+        }
+
+        // Tombol tambah / habis / kontrol qty
+        let actionBtn = "";
+        if (isSoldOut) {
+          actionBtn = `<button class="btn-sold" disabled>Sold Out</button>`;
+        } else if (qty === 0) {
+          actionBtn = `<button class="btn-add" onclick="updateCart(${item.id}, 1)">+ Tambah</button>`;
+        } else {
+          const disablePlus = qty >= maxStock ? "disabled" : "";
+          actionBtn = `
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateCart(${item.id}, -1)">-</button>
+              <span class="qty-num">${qty}</span>
+              <button class="qty-btn" ${disablePlus} onclick="updateCart(${item.id}, 1)">+</button>
+            </div>`;
+        }
 
         return `
-          <div class="menu-card">
-            <div class="menu-img-wrap">${imgContent}</div>
+          <div class="menu-card ${isSoldOut ? "sold-out" : ""}">
+            <div class="menu-img-wrap">${imgTag}${soldOverlay}</div>
             <div class="menu-detail">
               <div>
                 <div class="menu-name">${item.name}</div>
                 <div class="menu-desc">${item.desc}</div>
+                ${stockBadge}
               </div>
               <div class="menu-footer">
                 <div class="menu-price">${formatRupiah(item.price)}</div>
@@ -642,8 +775,21 @@
     function closePhotoModal() { document.getElementById("photoModal").classList.remove("show"); }
 
     function updateCart(id, delta) {
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) delete cart[id]; else cart[id] = next;
+      const product = DAFTAR_MENU.find(x => x.id === id);
+      if (!product) return;
+
+      const { maxStock, isSoldOut } = getStockInfo(product);
+      if (isSoldOut && delta > 0) return;
+
+      let next = (cart[id] || 0) + delta;
+      if (next > maxStock) {
+        next = maxStock;
+        alert(`Maksimal pembelian ${product.name} sesuai sisa stok (${maxStock}).`);
+      }
+
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+
       renderMenu();
       updateCartBar();
       if (document.getElementById("checkoutModal").classList.contains("show")) renderModalItems();
@@ -678,19 +824,23 @@
 
     function renderModalItems() {
       const { items, totalPrice } = getCartSummary();
-      document.getElementById("cartItemsList").innerHTML = items.map(item => `
-        <div class="cart-item-row">
-          <div class="cart-item-info">
-            <div class="cart-item-name">${item.name}</div>
-            <div class="cart-item-sub">${formatRupiah(item.price)} × ${item.qty} = <strong>${formatRupiah(item.subtotal)}</strong></div>
+      document.getElementById("cartItemsList").innerHTML = items.map(item => {
+        const { maxStock } = getStockInfo(item);
+        const disablePlus = item.qty >= maxStock ? "disabled" : "";
+        return `
+          <div class="cart-item-row">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-sub">${formatRupiah(item.price)} × ${item.qty} = <strong>${formatRupiah(item.subtotal)}</strong></div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="updateCart(${item.id}, -1)">-</button>
+              <span class="qty-num">${item.qty}</span>
+              <button type="button" class="qty-btn" ${disablePlus} onclick="updateCart(${item.id}, 1)">+</button>
+            </div>
           </div>
-          <div class="qty-control">
-            <button type="button" class="qty-btn" onclick="updateCart(${item.id}, -1)">-</button>
-            <span class="qty-num">${item.qty}</span>
-            <button type="button" class="qty-btn" onclick="updateCart(${item.id}, 1)">+</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
       document.getElementById("modalTotalText").textContent = formatRupiah(totalPrice);
     }
 
@@ -732,8 +882,8 @@
       window.location.href = url;
     }
 
-    renderCategories();
-    renderMenu();
+    // Jalankan pertama kali
+    loadProductsFromSheet();
   </script>
 </body>
 </html>
