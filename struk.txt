@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasir & Cetak Struk - Sulaiman Karya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #edf2ef;
+      color: #1f2937;
+      padding: 16px 14px 48px;
+    }
+
+    .wrap { max-width: 440px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .top-bar h1 { font-size: 18px; font-weight: 800; color: #065f46; }
+
+    .back-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #059669;
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(6, 78, 59, 0.06);
+      border: 1px solid #d1fae5;
+    }
+
+    .paste-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .paste-header label { font-size: 13px; font-weight: 800; color: #065f46; }
+
+    .btn-paste {
+      font-family: inherit;
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      font-family: inherit;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    textarea#waInput {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      resize: vertical;
+      min-height: 92px;
+      outline: none;
+      line-height: 1.4;
+    }
+
+    textarea#waInput:focus { border-color: #059669; }
+
+    .parse-status {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+    }
+    .parse-status.ok { color: #059669; }
+    .parse-status.err { color: #dc2626; }
+
+    .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 10px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 9px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: #059669; }
+
+    .receipt-paper {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 14px;
+      border-top: 6px solid #059669;
+    }
+
+    .receipt-pre {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre;
+      overflow-x: auto;
+      color: #111827;
+      margin: 0 auto;
+      width: fit-content;
+    }
+
+    .sheet-badge {
+      display: none;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .sheet-badge.saved { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .sheet-badge.saving { display: block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .sheet-badge.warn { display: block; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+
+    .btn-group { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn {
+      font-family: inherit;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #065f46, #059669);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #065f46;
+      border: 1.5px solid #059669;
+      font-size: 14px;
+      padding: 12px;
+    }
+
+    .btn-light {
+      background: #e5e7eb;
+      color: #374151;
+      font-size: 13px;
+      padding: 11px;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .no-print { display: none !important; }
+      .wrap { max-width: 58mm; margin: 0; }
+      .receipt-paper { box-shadow: none; border: none; padding: 0; margin: 0; }
+      .receipt-pre { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar no-print">
+      <h1>Kasir & Struk Admin</h1>
+      <a href="index.html" class="back-link">Ke Katalog</a>
+    </div>
+
+    <!-- KOTAK TEMPEL CHAT WA -->
+    <div class="card no-print">
+      <div class="paste-header">
+        <label for="waInput">1. Tempel Pesanan dari WA</label>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-paste" onclick="pasteFromClipboard()">Tempel Chat WA</button>
+          <button type="button" class="btn-clear" onclick="clearOrder()">Hapus</button>
+        </div>
+      </div>
+      <textarea id="waInput" placeholder="Salin pesan pesanan di WA lalu tekan tombol hijau 'Tempel Chat WA' di atas (atau tempel manual di sini)..." oninput="parseWhatsAppText()"></textarea>
+      <div id="parseStatus" class="parse-status">Menunggu tempelan pesan pesanan dari WhatsApp...</div>
+    </div>
+
+    <!-- AREA STRUK & CETAK -->
+    <div id="receiptSection" style="display: none;">
+      <div class="card no-print">
+        <div class="admin-row">
+          <div class="field">
+            <label for="ongkirInput">Ongkir (Rp)</label>
+            <input type="number" id="ongkirInput" value="0" min="0" step="1000" oninput="renderReceipt()" />
+          </div>
+          <div class="field">
+            <label for="statusSelect">Status Bayar</label>
+            <select id="statusSelect" onchange="renderReceipt()">
+              <option value="LUNAS">LUNAS</option>
+              <option value="COD">COD</option>
+              <option value="BELUM BAYAR">BELUM BAYAR</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="sheetBadge" class="sheet-badge no-print"></div>
+
+      <div class="receipt-paper">
+        <pre class="receipt-pre" id="receiptPreview"></pre>
+      </div>
+
+      <div class="btn-group no-print">
+        <button class="btn btn-primary" onclick="printAndSave()">
+          Cetak Struk (RawBT) & Simpan Rekap
+        </button>
+        <button class="btn btn-secondary" onclick="saveOnlyToSheet()">
+          Simpan ke Google Sheets Saja (Tanpa Cetak)
+        </button>
+        <button class="btn btn-light" onclick="window.print()">
+          Cetak Lewat Browser / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       TEMPEL URL GOOGLE APPS SCRIPT KAMU DI BAWAH INI
+       Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+       ============================================================ */
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec";
+
+    const LEBAR_KERTAS = 32; // Standar thermal 58mm
+    let currentOrder = null;
+    let plainReceiptText = "";
+    let alreadySaved = false;
+
+    function safeAscii(text) {
+      return String(text || "")
+        .replace(/×/g, "x")
+        .replace(/[–—]/g, "-")
+        .replace(/±/g, "+/-")
+        .replace(/[^\x20-\x7E]/g, "");
+    }
+
+    function formatAngka(num) { return Number(num || 0).toLocaleString("id-ID"); }
+
+    function centerText(text) {
+      const clean = safeAscii(text);
+      if (clean.length >= LEBAR_KERTAS) return clean.slice(0, LEBAR_KERTAS);
+      const pad = Math.floor((LEBAR_KERTAS - clean.length) / 2);
+      return " ".repeat(pad) + clean;
+    }
+
+    function leftRight(left, right) {
+      const l = safeAscii(left), r = safeAscii(right);
+      const space = LEBAR_KERTAS - l.length - r.length;
+      if (space >= 1) return l + " ".repeat(space) + r;
+      return l + "\n" + " ".repeat(Math.max(0, LEBAR_KERTAS - r.length)) + r;
+    }
+
+    function wrapText(text, prefix = "") {
+      const words = safeAscii(text).split(/\s+/);
+      const lines = [];
+      let line = prefix;
+      words.forEach(word => {
+        if ((line + (line.length > prefix.length ? " " : "") + word).length <= LEBAR_KERTAS) {
+          line += (line.length > prefix.length ? " " : "") + word;
+        } else {
+          if (line.trim().length > 0) lines.push(line);
+          line = word;
+        }
+      });
+      if (line.trim().length > 0) lines.push(line);
+      return lines.join("\n");
+    }
+
+    function formatWaktu(d) {
+      const tgl = String(d.getDate()).padStart(2, "0");
+      const bln = String(d.getMonth() + 1).padStart(2, "0");
+      const thn = d.getFullYear();
+      const jam = String(d.getHours()).padStart(2, "0");
+      const mnt = String(d.getMinutes()).padStart(2, "0");
+      return `${tgl}/${bln}/${thn} ${jam}:${mnt}`;
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text) {
+          alert("Clipboard kosong. Salin dulu pesan pesanan dari WhatsApp.");
+          return;
+        }
+        document.getElementById("waInput").value = text;
+        parseWhatsAppText();
+      } catch (err) {
+        alert("Browser memblokir tempel otomatis. Ketuk tahan di kotak teks di bawah lalu pilih 'Tempel / Paste'.");
+      }
+    }
+
+    function clearOrder() {
+      document.getElementById("waInput").value = "";
+      document.getElementById("ongkirInput").value = 0;
+      document.getElementById("receiptSection").style.display = "none";
+      document.getElementById("parseStatus").className = "parse-status";
+      document.getElementById("parseStatus").textContent = "Menunggu tempelan pesan pesanan dari WhatsApp...";
+      setSheetBadge("", "");
+      currentOrder = null;
+      alreadySaved = false;
+    }
+
+    function setSheetBadge(type, msg) {
+      const el = document.getElementById("sheetBadge");
+      el.className = "sheet-badge no-print" + (type ? " " + type : "");
+      el.textContent = msg;
+    }
+
+    // Membaca teks chat WhatsApp dari pelanggan secara otomatis
+    function parseWhatsAppText() {
+      const raw = document.getElementById("waInput").value;
+      const statusEl = document.getElementById("parseStatus");
+      alreadySaved = false;
+      setSheetBadge("", "");
+
+      if (!raw.trim()) {
+        document.getElementById("receiptSection").style.display = "none";
+        statusEl.className = "parse-status";
+        statusEl.textContent = "Menunggu tempelan pesan pesanan dari WhatsApp...";
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/);
+      const items = [];
+      let nama = "", metode = "Diantar Kurir", alamat = "", catatan = "";
+
+      lines.forEach(line => {
+        const clean = line.trim().replace(/^\*+|\*+$/g, "").trim();
+
+        // Pola item: "1. Bakso Sapi Super (1/2 Kg) (2x) = Rp 110.000"
+        const itemMatch = clean.match(/^\d+\.\s+(.+)\s+\((\d+)x\)\s*=\s*Rp\s*([\d.,]+)/i);
+        if (itemMatch) {
+          const namaItem = itemMatch[1].trim();
+          const qty = parseInt(itemMatch[2], 10);
+          const subtotal = parseInt(itemMatch[3].replace(/\D/g, ""), 10);
+          const hargaSatuan = qty > 0 ? Math.round(subtotal / qty) : subtotal;
+          items.push({ nama: namaItem, qty, harga: hargaSatuan, subtotal });
+          return;
+        }
+
+        const namaMatch = clean.match(/^Nama\s*:\s*(.+)/i);
+        if (namaMatch) { nama = namaMatch[1].trim(); return; }
+
+        const metodeMatch = clean.match(/^Pengambilan\s*:\s*(.+)/i);
+        if (metodeMatch) { metode = metodeMatch[1].trim(); return; }
+
+        const alamatMatch = clean.match(/^Alamat\s*:\s*(.+)/i);
+        if (alamatMatch) { alamat = alamatMatch[1].trim(); return; }
+
+        const catatanMatch = clean.match(/^Catatan\s*:\s*(.+)/i);
+        if (catatanMatch) { catatan = catatanMatch[1].trim(); return; }
+      });
+
+      if (items.length === 0) {
+        document.getElementById("receiptSection").style.display = "none";
+        statusEl.className = "parse-status err";
+        statusEl.textContent = "Format pesanan belum terbaca. Pastikan menyalin seluruh isi pesan pesanan dari WA.";
+        return;
+      }
+
+      currentOrder = {
+        tanggal: formatWaktu(new Date()),
+        nama: nama || "Pelanggan",
+        metode,
+        alamat,
+        catatan,
+        items
+      };
+
+      statusEl.className = "parse-status ok";
+      statusEl.textContent = `Berhasil terbaca: ${items.length} jenis produk atas nama ${currentOrder.nama}.`;
+      document.getElementById("receiptSection").style.display = "block";
+      renderReceipt();
+    }
+
+    function renderReceipt() {
+      if (!currentOrder) return;
+
+      const garis = "-".repeat(LEBAR_KERTAS);
+      const garisTebal = "=".repeat(LEBAR_KERTAS);
+      const ongkir = Math.max(0, parseInt(document.getElementById("ongkirInput").value, 10) || 0);
+      const status = document.getElementById("statusSelect").value;
+
+      let subtotal = 0;
+      let lines = [];
+
+      lines.push(centerText("PENGGILINGAN DAGING"));
+      lines.push(centerText("SULAIMAN KARYA"));
+      lines.push(centerText("Pasar Kebon Roek"));
+      lines.push(centerText("Ruko Griya Pesona Rinjani A5"));
+      lines.push(centerText("WA: 0822-2777-6877"));
+      lines.push(garisTebal);
+
+      lines.push(leftRight("Tgl:", currentOrder.tanggal));
+      lines.push(wrapText(currentOrder.nama, "Nama: "));
+      lines.push(wrapText(currentOrder.metode, "Ambil: "));
+      if (currentOrder.alamat) lines.push(wrapText(currentOrder.alamat, "Alamat: "));
+      if (currentOrder.catatan) lines.push(wrapText(currentOrder.catatan, "Catatan: "));
+      lines.push(garis);
+
+      currentOrder.items.forEach(item => {
+        subtotal += item.subtotal;
+        lines.push(wrapText(item.nama));
+        lines.push(leftRight(`  ${item.qty} x ${formatAngka(item.harga)}`, formatAngka(item.subtotal)));
+      });
+
+      lines.push(garis);
+      lines.push(leftRight("Subtotal", "Rp " + formatAngka(subtotal)));
+      if (ongkir > 0) lines.push(leftRight("Ongkir", "Rp " + formatAngka(ongkir)));
+      lines.push(garisTebal);
+      lines.push(leftRight("TOTAL", "Rp " + formatAngka(subtotal + ongkir)));
+      lines.push(leftRight("Status", status));
+      lines.push(garis);
+      lines.push(centerText("Terima kasih telah berbelanja!"));
+      lines.push(centerText("100% HALAL & SEGAR"));
+
+      currentOrder.subtotal = subtotal;
+      currentOrder.ongkir = ongkir;
+      currentOrder.total = subtotal + ongkir;
+      currentOrder.status = status;
+
+      plainReceiptText = lines.join("\n");
+      document.getElementById("receiptPreview").textContent = plainReceiptText;
+    }
+
+    async function sendToGoogleSheets() {
+      if (!currentOrder) return false;
+      if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL.includes("TEMPEL_URL")) {
+        setSheetBadge("warn", "URL Google Sheets belum diisi di kode struk.html (struk tetap bisa dicetak).");
+        return false;
+      }
+      if (alreadySaved) return true;
+
+      setSheetBadge("saving", "Menyimpan rekap ke Google Sheets...");
+      const rincianRingkas = currentOrder.items
+        .map(it => `${it.nama} (${it.qty}x)`)
+        .join(", ");
+
+      const payload = {
+        tanggal: currentOrder.tanggal,
+        nama: currentOrder.nama,
+        metode: currentOrder.metode,
+        alamat: currentOrder.alamat || "-",
+        rincian: rincianRingkas,
+        subtotal: currentOrder.subtotal,
+        ongkir: currentOrder.ongkir,
+        total: currentOrder.total,
+        status: currentOrder.status
+      };
+
+      try {
+        await fetch(GOOGLE_SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        alreadySaved = true;
+        setSheetBadge("saved", "Tersimpan otomatis di Google Sheets ✓");
+        return true;
+      } catch (err) {
+        setSheetBadge("warn", "Gagal kirim ke Google Sheets (cek koneksi internet).");
+        return false;
+      }
+    }
+
+    async function printAndSave() {
+      if (!plainReceiptText) return;
+      await sendToGoogleSheets();
+
+      const ESC_INIT = "\x1B\x40";
+      const FEED_PAPER = "\n\n\n\n";
+      const base64Data = btoa(ESC_INIT + plainReceiptText + FEED_PAPER);
+
+      // Intent resmi RawBT agar Chrome Android langsung mencetak isi pesanan
+      window.location.href = "intent:base64," + base64Data + "#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;";
+    }
+
+    async function saveOnlyToSheet() {
+      await sendToGoogleSheets();
+    }
+  </script>
+</body>
+</html>

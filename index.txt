@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penggilingan Daging Sulaiman Karya - Pesan Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #065f46;
+      --primary-light: #10b981;
+      --primary-soft: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --bg-page: #f3f6f4;
+      --bg-card: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 2px 10px rgba(6, 78, 59, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding-bottom: 105px;
+    }
+
+    .content-wrap { max-width: 860px; margin: 0 auto; padding: 0 18px; }
+
+    /* HEADER UTAMA */
+    .store-header {
+      position: relative;
+      background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%);
+      color: #ffffff;
+      padding: 18px 18px 46px;
+      border-radius: 0 0 28px 28px;
+      overflow: hidden;
+    }
+
+    .store-header::before, .store-header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .store-header::before { width: 200px; height: 200px; top: -70px; right: -50px; }
+    .store-header::after { width: 130px; height: 130px; bottom: -40px; left: -40px; }
+
+    .header-content { position: relative; z-index: 1; max-width: 824px; margin: 0 auto; }
+
+    .top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+    }
+
+    .halal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: #065f46;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .store-identity { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+
+    .store-logo {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .store-title { font-size: 20px; font-weight: 800; line-height: 1.25; }
+
+    .map-point-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1f2937;
+      text-decoration: none;
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.18);
+    }
+
+    .mini-map {
+      position: relative;
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background-color: #e6f4ea;
+      overflow: hidden;
+      border: 1px solid #d1fae5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-map-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .pin-pulse {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.3);
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    .map-pin-icon {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+      transform: translateY(-2px);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .map-details { flex: 1; min-width: 0; }
+    .map-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #059669; margin-bottom: 2px; }
+    .map-address { font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #1f2937; }
+
+    .map-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* FLOATING SEARCH BAR */
+    .search-wrapper { position: relative; z-index: 15; max-width: 860px; margin: -26px auto 12px; padding: 0 18px; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 13px 16px;
+      box-shadow: 0 10px 25px rgba(6, 78, 59, 0.12);
+      border: 1px solid rgba(5, 150, 105, 0.1);
+    }
+
+    .search-box svg { color: var(--primary); flex-shrink: 0; }
+    .search-box input { width: 100%; border: none; outline: none; font-family: inherit; font-size: 14px; background: transparent; }
+
+    /* BUBBLE KATEGORI */
+    .sticky-categories {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(243, 246, 244, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 0 12px;
+      border-bottom: 1px solid rgba(5, 150, 105, 0.08);
+    }
+
+    .category-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .category-tabs { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+    .category-tabs::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      font-family: inherit;
+      border: 1.5px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.08);
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, #065f46, #059669);
+      color: #ffffff;
+      border-color: #065f46;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+    }
+
+    /* MENU */
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+    @media (min-width: 680px) { .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+    .menu-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      align-items: center;
+      border: 1px solid rgba(6, 78, 59, 0.06);
+    }
+
+    .menu-img-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #d1fae5;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+
+    .menu-img-wrap img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; display: block; }
+    .menu-detail { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; }
+    .menu-name { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .menu-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-bottom: 8px; }
+    .menu-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .menu-price { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
+
+    .btn-add {
+      font-family: inherit;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-soft);
+      border-radius: 10px;
+      padding: 3px 6px;
+      border: 1.5px solid var(--primary);
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-num { font-weight: 800; font-size: 14px; min-width: 18px; text-align: center; color: var(--primary-dark); }
+
+    /* BAR KERANJANG */
+    .cart-bar-wrap { position: fixed; bottom: 16px; left: 0; right: 0; padding: 0 18px; z-index: 30; display: none; }
+
+    .cart-bar {
+      max-width: 824px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 24px rgba(6, 78, 59, 0.35);
+      cursor: pointer;
+    }
+
+    .cart-count { font-size: 12px; opacity: 0.9; display: block; }
+    .cart-total { font-size: 17px; font-weight: 800; }
+    .cart-cta { font-weight: 700; font-size: 14px; background: rgba(255, 255, 255, 0.18); padding: 8px 14px; border-radius: 10px; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 680px) { .modal-overlay { align-items: center; } }
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 680px) { .modal-box { border-radius: 18px; } }
+
+    .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h2 { font-size: 17px; font-weight: 800; }
+    .close-btn { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .modal-body { padding: 16px 20px; overflow-y: auto; }
+    .cart-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border); gap: 10px; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 700; font-size: 14px; }
+    .cart-item-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .form-section { margin-top: 18px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      font-family: inherit;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+
+    .summary-box { background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
+    .summary-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; color: var(--primary-dark); margin-bottom: 4px; }
+    .ongkir-note { font-size: 12px; color: #4b5563; line-height: 1.4; }
+    .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); background: #ffffff; }
+
+    .btn-wa {
+      font-family: inherit;
+      width: 100%;
+      background: linear-gradient(135deg, #065f46, #059669);
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .photo-modal { align-items: center; padding: 20px; }
+    .photo-box { background: #ffffff; border-radius: 18px; max-width: 420px; width: 100%; overflow: hidden; }
+    .photo-box img { width: 100%; max-height: 65vh; object-fit: cover; display: block; }
+    .photo-caption { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .photo-caption-title { font-weight: 700; font-size: 15px; }
+    .photo-caption-price { color: var(--primary-dark); font-weight: 800; font-size: 14px; }
+    .empty-msg { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header class="store-header">
+    <div class="header-content">
+      <div class="top-badges">
+        <div class="status-pill"><span class="status-dot"></span>Buka : 09.00 - 19.00 WITA</div>
+        <div class="halal-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          100% HALAL
+        </div>
+      </div>
+
+      <div class="store-identity">
+        <div class="store-logo">SK</div>
+        <h1 class="store-title">Penggilingan Daging<br>Sulaiman Karya</h1>
+      </div>
+
+      <a href="https://maps.app.goo.gl/auW3hKwT88XvVm6S6" target="_blank" rel="noopener noreferrer" class="map-point-card">
+        <div class="mini-map" aria-hidden="true">
+          <svg class="mini-map-bg" viewBox="0 0 60 60" fill="none">
+            <rect width="60" height="60" fill="#e6f4ea"/>
+            <path d="M0 18 L60 12" stroke="#ffffff" stroke-width="5"/>
+            <path d="M18 0 L24 60" stroke="#ffffff" stroke-width="5"/>
+            <path d="M44 0 L38 60" stroke="#ffffff" stroke-width="3.5"/>
+            <path d="M0 44 L60 48" stroke="#ffffff" stroke-width="3.5"/>
+            <rect x="2" y="24" width="13" height="14" rx="2" fill="#bbf7d0"/>
+            <rect x="44" y="18" width="14" height="22" rx="2" fill="#d1fae5"/>
+          </svg>
+          <span class="pin-pulse"></span>
+          <svg class="map-pin-icon" width="24" height="24" viewBox="0 0 24 24" fill="#ef4444">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            <circle cx="12" cy="9" r="2.3" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="map-details">
+          <div class="map-label">Titik Lokasi Toko</div>
+          <div class="map-address">Pasar Kebon Roek | Ruko Griya Pesona Rinjani A5</div>
+        </div>
+        <div class="map-cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+          <span>Rute</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <div class="search-wrapper">
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Cari bakso, bumbu, tahu, adonan..." oninput="renderMenu()" />
+    </div>
+  </div>
+
+  <div class="sticky-categories">
+    <div class="content-wrap">
+      <span class="category-label">Pilih Kategori Menu</span>
+      <div class="category-tabs" id="categoryTabs"></div>
+    </div>
+  </div>
+
+  <main class="content-wrap">
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <div class="cart-bar-wrap" id="cartBarWrap">
+    <div class="cart-bar" onclick="openModal()">
+      <div>
+        <span class="cart-count" id="cartCountText">0 item dipilih</span>
+        <span class="cart-total" id="cartTotalText">Rp 0</span>
+      </div>
+      <div class="cart-cta">Lihat Keranjang ➔</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Ringkasan Pesanan</h2>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsList"></div>
+        <form id="orderForm" class="form-section" onsubmit="sendToWhatsApp(event)">
+          <div class="form-group">
+            <label for="custName">Nama Lengkap *</label>
+            <input type="text" id="custName" required placeholder="Contoh: Budi Santoso" />
+          </div>
+          <div class="form-group">
+            <label for="deliveryMethod">Metode Pengambilan *</label>
+            <select id="deliveryMethod" onchange="toggleAddressField()">
+              <option value="Diantar Kurir">Diantar Kurir (Ongkir dicek admin)</option>
+              <option value="Ambil Sendiri di Toko">Ambil Sendiri di Toko</option>
+            </select>
+          </div>
+          <div class="form-group" id="addressGroup">
+            <label for="custAddress">Alamat Lengkap & Patokan *</label>
+            <textarea id="custAddress" rows="2" required placeholder="Nama jalan, nomor rumah, atau patokan terdekat"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="custNotes">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="custNotes" placeholder="Contoh: Tolong dipisah plastiknya / kirim jam 2 siang" />
+          </div>
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Estimasi Total</span>
+              <span id="modalTotalText">Rp 0</span>
+            </div>
+            <p class="ongkir-note">*Harga belum termasuk ongkir. Admin akan mengonfirmasi stok, ongkir, serta detail pembayaran di WhatsApp.</p>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" form="orderForm" class="btn-wa">Kirim Pesanan ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay photo-modal" id="photoModal" onclick="closePhotoModal()">
+    <div class="photo-box" onclick="event.stopPropagation()">
+      <img id="previewImg" src="" alt="Foto Produk" />
+      <div class="photo-caption">
+        <div>
+          <div class="photo-caption-title" id="previewTitle"></div>
+          <div class="photo-caption-price" id="previewPrice"></div>
+        </div>
+        <button class="close-btn" onclick="closePhotoModal()">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const NOMOR_WA_TOKO = "6282227776877";
+
+    const DAFTAR_MENU = [
+      { id: 1, name: "Bakso Sapi Super (1/2 Kg)", category: "Bakso 1/2 Kg", price: 55000, desc: "Bakso daging sapi kualitas super. Isi ±40–50 butir.", image: "bakso-halus.jpg", emoji: "🍲" },
+      { id: 2, name: "Bakso Istimewa (1/2 Kg)", category: "Bakso 1/2 Kg", price: 47500, desc: "Bakso daging sapi istimewa gurih. Isi ±40–50 butir.", image: "bakso-halus.jpg", emoji: "🍲" },
+      { id: 3, name: "Bakso Sapi Biasa (1/2 Kg)", category: "Bakso 1/2 Kg", price: 35000, desc: "Bakso sapi ekonomis cocok untuk harian/jualan. Isi ±40–50 butir.", image: "bakso-halus.jpg", emoji: "🍲" },
+      { id: 4, name: "Bakso Urat Sapi (1/2 Kg)", category: "Bakso 1/2 Kg", price: 52500, desc: "Bakso urat sapi tekstur kenyal & berurat. Isi ±40–50 butir.", image: "bakso-urat.jpg", emoji: "🥩" },
+      { id: 5, name: "Bakso Ayam Super (1/2 Kg)", category: "Bakso 1/2 Kg", price: 32500, desc: "Bakso daging ayam super lembut & gurih. Isi ±40–50 butir.", image: "bakso-ayam.jpg", emoji: "🍗" },
+      { id: 6, name: "Bakso Sapi Super (1 Kg)", category: "Bakso 1 Kg", price: 110000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Daging sapi kualitas super.", image: "bakso-halus.jpg", emoji: "🍲" },
+      { id: 7, name: "Bakso Istimewa (1 Kg)", category: "Bakso 1 Kg", price: 95000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Rasa gurih istimewa.", image: "bakso-halus.jpg", emoji: "🍲" },
+      { id: 8, name: "Bakso Sapi Biasa (1 Kg)", category: "Bakso 1 Kg", price: 70000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Pilihan hemat untuk keluarga.", image: "bakso-halus.jpg", emoji: "🍲" },
+      { id: 9, name: "Bakso Urat Sapi (1 Kg)", category: "Bakso 1 Kg", price: 105000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Tekstur urat mantap.", image: "bakso-urat.jpg", emoji: "🥩" },
+      { id: 10, name: "Bakso Ayam Super (1 Kg)", category: "Bakso 1 Kg", price: 65000, desc: "Kemasan 1 Kg (isi ±80–100 butir). Daging ayam pilihan.", image: "bakso-ayam.jpg", emoji: "🍗" },
+      { id: 11, name: "Bumbu Bakso", category: "Lain-Lain", price: 7500, desc: "Bumbu kuah bakso praktis untuk takaran 1 liter air.", image: "bumbu-bakso.jpg", emoji: "🧂" },
+      { id: 12, name: "Tahu Goreng Pong (Rp 5.000)", category: "Lain-Lain", price: 5000, desc: "Isi 20 tahu goreng pong (varian ekonomis/kecil).", image: "tahu-pong.jpg", emoji: "🧈" },
+      { id: 13, name: "Tahu Goreng Pong (Rp 10.000)", category: "Lain-Lain", price: 10000, desc: "Isi 20 tahu goreng pong (varian besar).", image: "tahu-pong.jpg", emoji: "🧈" },
+      { id: 14, name: "Kulit Pangsit", category: "Lain-Lain", price: 5000, desc: "Harga per bungkus. Cocok untuk pangsit goreng atau kuah.", image: "kulit-pangsit.jpg", emoji: "🥟" },
+      { id: 15, name: "Adonan Serba Guna (500 gr)", category: "Lain-Lain", price: 37500, desc: "Adonan bakso/cilok keribo. Bisa untuk isian tahu, siomay, gorengan, dll.", image: "adonan-bakso.jpg", emoji: "🥣" }
+    ];
+
+    let activeCategory = "Semua";
+    let cart = {};
+
+    function formatRupiah(angka) { return "Rp " + angka.toLocaleString("id-ID"); }
+
+    function renderCategories() {
+      const categories = ["Semua", ...new Set(DAFTAR_MENU.map(item => item.category))];
+      document.getElementById("categoryTabs").innerHTML = categories.map(cat => `
+        <button class="cat-btn ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) { activeCategory = cat; renderCategories(); renderMenu(); }
+
+    function renderMenu() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("menuGrid");
+      const filtered = DAFTAR_MENU.filter(item =>
+        (activeCategory === "Semua" || item.category === activeCategory) &&
+        (item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query))
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">Menu yang dicari tidak ditemukan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const imgContent = item.image
+          ? `<img src="${item.image}" alt="${item.name}" onclick="openPhotoModal(${item.id})" onerror="this.parentElement.innerHTML='${item.emoji}'">`
+          : item.emoji;
+
+        const actionBtn = qty === 0
+          ? `<button class="btn-add" onclick="updateCart(${item.id}, 1)">+ Tambah</button>`
+          : `<div class="qty-control">
+               <button class="qty-btn" onclick="updateCart(${item.id}, -1)">-</button>
+               <span class="qty-num">${qty}</span>
+               <button class="qty-btn" onclick="updateCart(${item.id}, 1)">+</button>
+             </div>`;
+
+        return `
+          <div class="menu-card">
+            <div class="menu-img-wrap">${imgContent}</div>
+            <div class="menu-detail">
+              <div>
+                <div class="menu-name">${item.name}</div>
+                <div class="menu-desc">${item.desc}</div>
+              </div>
+              <div class="menu-footer">
+                <div class="menu-price">${formatRupiah(item.price)}</div>
+                ${actionBtn}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openPhotoModal(id) {
+      const p = DAFTAR_MENU.find(x => x.id === id);
+      if (!p || !p.image) return;
+      document.getElementById("previewImg").src = p.image;
+      document.getElementById("previewTitle").textContent = p.name;
+      document.getElementById("previewPrice").textContent = formatRupiah(p.price);
+      document.getElementById("photoModal").classList.add("show");
+    }
+    function closePhotoModal() { document.getElementById("photoModal").classList.remove("show"); }
+
+    function updateCart(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id]; else cart[id] = next;
+      renderMenu();
+      updateCartBar();
+      if (document.getElementById("checkoutModal").classList.contains("show")) renderModalItems();
+    }
+
+    function getCartSummary() {
+      let totalQty = 0, totalPrice = 0, items = [];
+      for (const id in cart) {
+        const p = DAFTAR_MENU.find(x => x.id === Number(id));
+        if (p) {
+          const qty = cart[id];
+          totalQty += qty;
+          totalPrice += p.price * qty;
+          items.push({ ...p, qty, subtotal: p.price * qty });
+        }
+      }
+      return { totalQty, totalPrice, items };
+    }
+
+    function updateCartBar() {
+      const { totalQty, totalPrice } = getCartSummary();
+      const wrap = document.getElementById("cartBarWrap");
+      if (totalQty > 0) {
+        wrap.style.display = "block";
+        document.getElementById("cartCountText").textContent = `${totalQty} item dipilih`;
+        document.getElementById("cartTotalText").textContent = formatRupiah(totalPrice);
+      } else {
+        wrap.style.display = "none";
+        closeModal();
+      }
+    }
+
+    function renderModalItems() {
+      const { items, totalPrice } = getCartSummary();
+      document.getElementById("cartItemsList").innerHTML = items.map(item => `
+        <div class="cart-item-row">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-sub">${formatRupiah(item.price)} × ${item.qty} = <strong>${formatRupiah(item.subtotal)}</strong></div>
+          </div>
+          <div class="qty-control">
+            <button type="button" class="qty-btn" onclick="updateCart(${item.id}, -1)">-</button>
+            <span class="qty-num">${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="updateCart(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("modalTotalText").textContent = formatRupiah(totalPrice);
+    }
+
+    function openModal() { renderModalItems(); document.getElementById("checkoutModal").classList.add("show"); }
+    function closeModal() { document.getElementById("checkoutModal").classList.remove("show"); }
+
+    function toggleAddressField() {
+      const isPickup = document.getElementById("deliveryMethod").value === "Ambil Sendiri di Toko";
+      document.getElementById("addressGroup").style.display = isPickup ? "none" : "block";
+      document.getElementById("custAddress").required = !isPickup;
+    }
+
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+      const { items, totalPrice } = getCartSummary();
+      if (items.length === 0) return;
+
+      const nama = document.getElementById("custName").value.trim();
+      const metode = document.getElementById("deliveryMethod").value;
+      const alamat = metode === "Diantar Kurir" ? document.getElementById("custAddress").value.trim().replace(/\n+/g, ", ") : "";
+      const catatan = document.getElementById("custNotes").value.trim();
+
+      let daftarTeks = "";
+      items.forEach((item, index) => {
+        daftarTeks += `${index + 1}. ${item.name} (${item.qty}x) = ${formatRupiah(item.subtotal)}\n`;
+      });
+
+      let pesan = `Halo *Sulaiman Karya*, saya mau pesan:\n\n`;
+      pesan += `*RINCIAN PESANAN:*\n${daftarTeks}\n`;
+      pesan += `*Estimasi Total:* ${formatRupiah(totalPrice)} (belum termasuk ongkir)\n\n`;
+      pesan += `*DATA PEMESAN:*\n`;
+      pesan += `Nama: ${nama}\n`;
+      pesan += `Pengambilan: ${metode}\n`;
+      if (alamat) pesan += `Alamat: ${alamat}\n`;
+      if (catatan) pesan += `Catatan: ${catatan}\n`;
+      pesan += `\nMohon konfirmasi ketersediaan & total pembayaran ya. Terima kasih!`;
+
+      const url = `https://api.whatsapp.com/send?phone=${NOMOR_WA_TOKO}&text=${encodeURIComponent(pesan)}`;
+      window.location.href = url;
+    }
+
+    renderCategories();
+    renderMenu();
+  </script>
+</body>
+</html>
