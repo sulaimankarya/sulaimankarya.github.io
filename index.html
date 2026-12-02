@@ -36,19 +36,18 @@
       padding-bottom: 105px;
     }
 
-    /* Pembungkus lebar responsif (HP & Desktop sejajar) */
     .content-wrap {
       max-width: 860px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
-    /* === HEADER UTAMA (DARI HEADER.HTML) === */
+    /* === HEADER UTAMA === */
     .store-header {
       position: relative;
       background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%);
       color: #ffffff;
-      padding: 18px 18px 48px;
+      padding: 18px 18px 46px;
       border-radius: 0 0 28px 28px;
       overflow: hidden;
     }
@@ -83,7 +82,6 @@
       margin: 0 auto;
     }
 
-    /* Baris Atas: Jam Buka & Badge Halal */
     .top-badges {
       display: flex;
       justify-content: space-between;
@@ -130,7 +128,6 @@
       white-space: nowrap;
     }
 
-    /* Identitas Toko */
     .store-identity {
       display: flex;
       align-items: center;
@@ -160,20 +157,6 @@
       line-height: 1.25;
     }
 
-    /* Grid kartu peta & info di layar Desktop agar ringkas */
-    .header-cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 720px) {
-      .header-cards-grid {
-        grid-template-columns: 1.15fr 1fr;
-        align-items: stretch;
-      }
-    }
-
     /* === KARTU TITIK PETA TOKO === */
     .map-point-card {
       display: flex;
@@ -185,7 +168,7 @@
       border-radius: 16px;
       padding: 10px 12px;
       box-shadow: 0 8px 20px rgba(6, 78, 59, 0.18);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .map-point-card:active {
@@ -271,45 +254,6 @@
       font-weight: 700;
     }
 
-    /* Kartu Info Glassmorphism */
-    .info-card {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 9px;
-    }
-
-    .info-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #ffffff;
-    }
-
-    .info-icon {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .info-divider {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.16);
-    }
-
     /* === FLOATING SEARCH BAR === */
     .search-wrapper {
       position: relative;
@@ -355,7 +299,7 @@
       color: #9ca3af;
     }
 
-    /* === BUBBLE KATEGORI MENEMPEL SAAT SCROLL === */
+    /* === BUBBLE KATEGORI === */
     .sticky-categories {
       position: sticky;
       top: 0;
@@ -505,7 +449,6 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      transition: 0.15s;
     }
 
     .btn-add:active {
@@ -545,7 +488,7 @@
       color: var(--primary-dark);
     }
 
-    /* === BAR KERANJANG MELAYANG === */
+    /* === BAR KERANJANG === */
     .cart-bar-wrap {
       position: fixed;
       bottom: 16px;
@@ -762,7 +705,6 @@
       cursor: pointer;
     }
 
-    /* POPUP PERBESAR FOTO PRODUK */
     .photo-modal {
       align-items: center;
       padding: 20px;
@@ -817,11 +759,10 @@
 </head>
 <body>
 
-  <!-- HEADER TOKO -->
+  <!-- HEADER TOKO (RINGKAS & JUDUL 2 BARIS) -->
   <header class="store-header">
     <div class="header-content">
 
-      <!-- Baris Jam Buka & Halal -->
       <div class="top-badges">
         <div class="status-pill">
           <span class="status-dot"></span>
@@ -835,72 +776,41 @@
         </div>
       </div>
 
-      <!-- Nama Toko -->
       <div class="store-identity">
         <div class="store-logo">SK</div>
         <h1 class="store-title">Penggilingan Daging<br>Sulaiman Karya</h1>
       </div>
 
-      <div class="header-cards-grid">
-        <!-- Kartu Titik Peta Toko -->
-        <a href="https://maps.app.goo.gl/auW3hKwT88XvVm6S6" target="_blank" rel="noopener noreferrer" class="map-point-card">
-          <div class="mini-map" aria-hidden="true">
-            <svg class="mini-map-bg" viewBox="0 0 60 60" fill="none">
-              <rect width="60" height="60" fill="#e6f4ea"/>
-              <path d="M0 18 L60 12" stroke="#ffffff" stroke-width="5"/>
-              <path d="M18 0 L24 60" stroke="#ffffff" stroke-width="5"/>
-              <path d="M44 0 L38 60" stroke="#ffffff" stroke-width="3.5"/>
-              <path d="M0 44 L60 48" stroke="#ffffff" stroke-width="3.5"/>
-              <rect x="2" y="24" width="13" height="14" rx="2" fill="#bbf7d0"/>
-              <rect x="44" y="18" width="14" height="22" rx="2" fill="#d1fae5"/>
-            </svg>
-            <span class="pin-pulse"></span>
-            <svg class="map-pin-icon" width="24" height="24" viewBox="0 0 24 24" fill="#ef4444">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
-              <circle cx="12" cy="9" r="2.3" fill="#ffffff"/>
-            </svg>
-          </div>
-
-          <div class="map-details">
-            <div class="map-label">Titik Lokasi Toko</div>
-            <div class="map-address">Pasar Kebon Roek | Ruko Griya Pesona Rinjani A5</div>
-          </div>
-
-          <div class="map-cta">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
-            </svg>
-            <span>Rute</span>
-          </div>
-        </a>
-
-        <!-- Kartu Info Toko -->
-        <div class="info-card">
-          <div class="info-item">
-            <span class="info-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="21" r="1"></circle>
-                <circle cx="20" cy="21" r="1"></circle>
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-              </svg>
-            </span>
-            <span>Pesan Langsung <strong>(Harga Toko)</strong></span>
-          </div>
-
-          <div class="info-divider"></div>
-
-          <div class="info-item">
-            <span class="info-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-              </svg>
-            </span>
-            <span>Min. Bakso <strong>1/2 Kg</strong> (Isi ±80–100 butir/kg)</span>
-          </div>
+      <a href="https://maps.app.goo.gl/auW3hKwT88XvVm6S6" target="_blank" rel="noopener noreferrer" class="map-point-card">
+        <div class="mini-map" aria-hidden="true">
+          <svg class="mini-map-bg" viewBox="0 0 60 60" fill="none">
+            <rect width="60" height="60" fill="#e6f4ea"/>
+            <path d="M0 18 L60 12" stroke="#ffffff" stroke-width="5"/>
+            <path d="M18 0 L24 60" stroke="#ffffff" stroke-width="5"/>
+            <path d="M44 0 L38 60" stroke="#ffffff" stroke-width="3.5"/>
+            <path d="M0 44 L60 48" stroke="#ffffff" stroke-width="3.5"/>
+            <rect x="2" y="24" width="13" height="14" rx="2" fill="#bbf7d0"/>
+            <rect x="44" y="18" width="14" height="22" rx="2" fill="#d1fae5"/>
+          </svg>
+          <span class="pin-pulse"></span>
+          <svg class="map-pin-icon" width="24" height="24" viewBox="0 0 24 24" fill="#ef4444">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            <circle cx="12" cy="9" r="2.3" fill="#ffffff"/>
+          </svg>
         </div>
-      </div>
+
+        <div class="map-details">
+          <div class="map-label">Titik Lokasi Toko</div>
+          <div class="map-address">Pasar Kebon Roek | Ruko Griya Pesona Rinjani A5</div>
+        </div>
+
+        <div class="map-cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          <span>Rute</span>
+        </div>
+      </a>
 
     </div>
   </header>
@@ -921,7 +831,7 @@
     </div>
   </div>
 
-  <!-- BUBBLE KATEGORI (MENEMPEL SAAT SCROLL) -->
+  <!-- BUBBLE KATEGORI -->
   <div class="sticky-categories">
     <div class="content-wrap">
       <span class="category-label">Pilih Kategori Menu</span>
@@ -1015,12 +925,14 @@
   </div>
 
   <script>
-    const NOMOR_WA_TOKO = "6285225595622";
+    /* ============================================================
+       PENGATURAN UTAMA TOKO
+       ============================================================ */
+    const NOMOR_WA_TOKO = "6282227776877";
+    const URL_STRUK = "https://sulaimankarya.github.io/struk.html";
 
     /* ============================================================
        DAFTAR MENU & FOTO ASLI
-       Simpan foto di folder yang sama dengan index.html.
-       Jika foto belum ada, otomatis tampil emoji.
        ============================================================ */
     const DAFTAR_MENU = [
       // --- KATEGORI BAKSO 1/2 KG ---
@@ -1170,6 +1082,15 @@
 
     function formatRupiah(angka) {
       return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    // Mengemas data pesanan jadi kode ringkas aman untuk link WhatsApp
+    function encodeOrderData(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = "";
+      bytes.forEach(b => binary += String.fromCharCode(b));
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
     function renderCategories() {
@@ -1347,8 +1268,19 @@
 
       const nama = document.getElementById("custName").value.trim();
       const metode = document.getElementById("deliveryMethod").value;
-      const alamat = document.getElementById("custAddress").value.trim();
+      const alamat = metode === "Diantar Kurir" ? document.getElementById("custAddress").value.trim() : "";
       const catatan = document.getElementById("custNotes").value.trim();
+
+      // Siapkan data ringkas untuk link cetak struk admin
+      const payloadStruk = {
+        n: nama,
+        m: metode,
+        a: alamat,
+        c: catatan,
+        t: Date.now(),
+        i: items.map(item => [item.name, item.qty, item.price])
+      };
+      const linkStruk = `${URL_STRUK}?d=${encodeOrderData(payloadStruk)}`;
 
       let daftarTeks = "";
       items.forEach((item, index) => {
@@ -1361,13 +1293,15 @@
       pesan += `*DATA PEMESAN:*\n`;
       pesan += `Nama: ${nama}\n`;
       pesan += `Pengambilan: ${metode}\n`;
-      if (metode === "Diantar Kurir") {
+      if (alamat) {
         pesan += `Alamat: ${alamat}\n`;
       }
       if (catatan) {
         pesan += `Catatan: ${catatan}\n`;
       }
-      pesan += `\nMohon konfirmasi ketersediaan & total pembayaran ya. Terima kasih!`;
+      pesan += `\nMohon konfirmasi ketersediaan & total pembayaran ya. Terima kasih!\n\n`;
+      pesan += `-------------------------\n`;
+      pesan += `Link Cetak Struk (Admin):\n${linkStruk}`;
 
       const url = `https://api.whatsapp.com/send?phone=${NOMOR_WA_TOKO}&text=${encodeURIComponent(pesan)}`;
       window.location.href = url;
