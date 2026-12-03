@@ -9,17 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #059669;
-      --primary-dark: #065f46;
-      --primary-light: #10b981;
-      --primary-soft: #ecfdf5;
-      --primary-border: #a7f3d0;
-      --bg-page: #f3f6f4;
+      --primary: #ea580c;
+      --primary-dark: #9a3412;
+      --primary-mid: #c2410c;
+      --primary-light: #fb923c;
+      --primary-soft: #fff7ed;
+      --primary-border: #fed7aa;
+      --bg-page: #fdf8f4;
       --bg-card: #ffffff;
       --text-main: #1f2937;
       --text-muted: #6b7280;
-      --border: #e5e7eb;
-      --shadow: 0 2px 10px rgba(6, 78, 59, 0.06);
+      --border: #f1e4d8;
+      --shadow: 0 2px 10px rgba(154, 52, 18, 0.07);
       --radius: 16px;
     }
 
@@ -34,10 +35,10 @@
 
     .content-wrap { max-width: 860px; margin: 0 auto; padding: 0 18px; }
 
-    /* HEADER UTAMA */
+    /* === HEADER UTAMA TEMA ORANYE === */
     .store-header {
       position: relative;
-      background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%);
+      background: linear-gradient(135deg, #9a3412 0%, #ea580c 58%, #fb923c 100%);
       color: #ffffff;
       padding: 18px 18px 46px;
       border-radius: 0 0 28px 28px;
@@ -48,7 +49,7 @@
       content: "";
       position: absolute;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       pointer-events: none;
     }
     .store-header::before { width: 200px; height: 200px; top: -70px; right: -50px; }
@@ -82,7 +83,7 @@
       height: 7px;
       background: #4ade80;
       border-radius: 50%;
-      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
     }
 
     .halal-badge {
@@ -90,12 +91,12 @@
       align-items: center;
       gap: 5px;
       background: #ffffff;
-      color: #065f46;
+      color: #9a3412;
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
     }
 
     .store-identity { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
@@ -105,8 +106,8 @@
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -117,16 +118,17 @@
 
     .store-title { font-size: 20px; font-weight: 800; line-height: 1.25; }
 
+    /* KARTU LOKASI TOKO */
     .map-point-card {
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       color: #1f2937;
       text-decoration: none;
       border-radius: 16px;
       padding: 10px 12px;
-      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.18);
+      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.22);
     }
 
     .mini-map {
@@ -135,9 +137,9 @@
       width: 54px;
       height: 54px;
       border-radius: 12px;
-      background-color: #e6f4ea;
+      background-color: #fff3e6;
       overflow: hidden;
-      border: 1px solid #d1fae5;
+      border: 1px solid #fed7aa;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -167,8 +169,8 @@
     }
 
     .map-details { flex: 1; min-width: 0; }
-    .map-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #059669; margin-bottom: 2px; }
-    .map-address { font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #1f2937; }
+    .map-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 2px; }
+    .map-address { font-size: 13px; font-weight: 700; line-height: 1.35; color: #1f2937; }
 
     .map-cta {
       flex-shrink: 0;
@@ -176,9 +178,9 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      background: #ecfdf5;
-      color: #059669;
-      border: 1px solid #a7f3d0;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
       border-radius: 12px;
       padding: 7px 10px;
       font-size: 11px;
@@ -195,22 +197,29 @@
       background: #ffffff;
       border-radius: 16px;
       padding: 13px 16px;
-      box-shadow: 0 10px 25px rgba(6, 78, 59, 0.12);
-      border: 1px solid rgba(5, 150, 105, 0.1);
+      box-shadow: 0 10px 25px rgba(154, 52, 18, 0.12);
+      border: 1px solid rgba(234, 88, 12, 0.14);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary-light);
+      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.22);
     }
 
     .search-box svg { color: var(--primary); flex-shrink: 0; }
-    .search-box input { width: 100%; border: none; outline: none; font-family: inherit; font-size: 14px; background: transparent; }
+    .search-box input { width: 100%; border: none; outline: none; font-family: inherit; font-size: 14px; background: transparent; color: var(--text-main); }
 
     /* BUBBLE KATEGORI */
     .sticky-categories {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(243, 246, 244, 0.94);
+      background: rgba(253, 248, 244, 0.94);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       padding: 10px 0 12px;
-      border-bottom: 1px solid rgba(5, 150, 105, 0.08);
+      border-bottom: 1px solid rgba(234, 88, 12, 0.1);
     }
 
     .category-label {
@@ -237,14 +246,16 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.08);
+      box-shadow: 0 2px 6px rgba(154, 52, 18, 0.08);
+      transition: all 0.2s ease;
     }
 
     .cat-btn.active {
-      background: linear-gradient(135deg, #065f46, #059669);
+      background: linear-gradient(135deg, #c2410c, #ea580c);
       color: #ffffff;
-      border-color: #065f46;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+      border-color: #c2410c;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+      transform: translateY(-1px);
     }
 
     /* MENU & STATUS STOK */
@@ -259,24 +270,13 @@
       gap: 12px;
       box-shadow: var(--shadow);
       align-items: center;
-      border: 1px solid rgba(6, 78, 59, 0.06);
+      border: 1px solid rgba(234, 88, 12, 0.08);
       transition: opacity 0.2s;
     }
 
-    .menu-card.sold-out {
-      background: #f9fafb;
-      border-color: #e5e7eb;
-    }
-
-    .menu-card.sold-out .menu-img-wrap {
-      filter: grayscale(100%);
-      opacity: 0.7;
-    }
-
-    .menu-card.sold-out .menu-name,
-    .menu-card.sold-out .menu-price {
-      color: #9ca3af;
-    }
+    .menu-card.sold-out { background: #f9fafb; border-color: #e5e7eb; }
+    .menu-card.sold-out .menu-img-wrap { filter: grayscale(100%); opacity: 0.7; }
+    .menu-card.sold-out .menu-name, .menu-card.sold-out .menu-price { color: #9ca3af; }
 
     .menu-img-wrap {
       position: relative;
@@ -284,7 +284,7 @@
       height: 92px;
       border-radius: 12px;
       background: var(--primary-soft);
-      border: 1px solid #d1fae5;
+      border: 1px solid var(--primary-border);
       flex-shrink: 0;
       overflow: hidden;
       display: flex;
@@ -322,7 +322,7 @@
       margin-bottom: 6px;
       width: fit-content;
     }
-    .stock-tag.ok { background: #ecfdf5; color: #047857; }
+    .stock-tag.ok { background: #ffedd5; color: #9a3412; }
     .stock-tag.low { background: #fef3c7; color: #b45309; }
     .stock-tag.out { background: #fee2e2; color: #b91c1c; }
 
@@ -377,15 +377,10 @@
       align-items: center;
       justify-content: center;
     }
-
-    .qty-btn:disabled {
-      background: #9ca3af;
-      cursor: not-allowed;
-    }
-
+    .qty-btn:disabled { background: #9ca3af; cursor: not-allowed; }
     .qty-num { font-weight: 800; font-size: 14px; min-width: 18px; text-align: center; color: var(--primary-dark); }
 
-    /* LOADING & STATUS */
+    /* LOADING */
     .loading-box {
       grid-column: 1 / -1;
       text-align: center;
@@ -398,7 +393,7 @@
     .spinner {
       width: 32px;
       height: 32px;
-      border: 3.5px solid #d1fae5;
+      border: 3.5px solid #fed7aa;
       border-top-color: var(--primary);
       border-radius: 50%;
       margin: 0 auto 12px;
@@ -412,20 +407,20 @@
     .cart-bar {
       max-width: 824px;
       margin: 0 auto;
-      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      background: linear-gradient(135deg, #9a3412 0%, #ea580c 100%);
       color: #ffffff;
       padding: 14px 18px;
       border-radius: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 10px 24px rgba(6, 78, 59, 0.35);
+      box-shadow: 0 10px 24px rgba(154, 52, 18, 0.38);
       cursor: pointer;
     }
 
-    .cart-count { font-size: 12px; opacity: 0.9; display: block; }
+    .cart-count { font-size: 12px; opacity: 0.92; display: block; }
     .cart-total { font-size: 17px; font-weight: 800; }
-    .cart-cta { font-weight: 700; font-size: 14px; background: rgba(255, 255, 255, 0.18); padding: 8px 14px; border-radius: 10px; }
+    .cart-cta { font-weight: 700; font-size: 14px; background: rgba(255, 255, 255, 0.2); padding: 8px 14px; border-radius: 10px; }
 
     /* MODAL */
     .modal-overlay {
@@ -454,8 +449,8 @@
     @media (min-width: 680px) { .modal-box { border-radius: 18px; } }
 
     .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .modal-header h2 { font-size: 17px; font-weight: 800; }
-    .close-btn { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .modal-header h2 { font-size: 17px; font-weight: 800; color: var(--primary-dark); }
+    .close-btn { background: #fff7ed; color: var(--primary-dark); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
     .modal-body { padding: 16px 20px; overflow-y: auto; }
     .cart-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border); gap: 10px; }
     .cart-item-info { flex: 1; }
@@ -469,7 +464,7 @@
       font-family: inherit;
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid #d1d5db;
+      border: 1.5px solid #e5d5c8;
       border-radius: 10px;
       font-size: 14px;
       outline: none;
@@ -478,13 +473,77 @@
 
     .summary-box { background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
     .summary-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; color: var(--primary-dark); margin-bottom: 4px; }
-    .ongkir-note { font-size: 12px; color: #4b5563; line-height: 1.4; }
+    .ongkir-note { font-size: 12px; color: #57534e; line-height: 1.4; }
+
+    /* KOTAK INFO REKENING (TEKS ASLI BISA DISALIN) */
+    .bank-box {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .bank-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .bank-holder {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .bank-meta { display: flex; flex-direction: column; min-width: 0; }
+    .bank-name { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .bank-num {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.3px;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+
+    .btn-copy-rek {
+      font-family: inherit;
+      flex-shrink: 0;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-rek.copied {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+
     .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); background: #ffffff; }
 
     .btn-wa {
       font-family: inherit;
       width: 100%;
-      background: linear-gradient(135deg, #065f46, #059669);
+      background: linear-gradient(135deg, #c2410c, #ea580c);
       color: #ffffff;
       border: none;
       padding: 14px;
@@ -492,6 +551,7 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
     }
 
     .photo-modal { align-items: center; padding: 20px; }
@@ -523,13 +583,13 @@
       <a href="https://maps.app.goo.gl/auW3hKwT88XvVm6S6" target="_blank" rel="noopener noreferrer" class="map-point-card">
         <div class="mini-map" aria-hidden="true">
           <svg class="mini-map-bg" viewBox="0 0 60 60" fill="none">
-            <rect width="60" height="60" fill="#e6f4ea"/>
+            <rect width="60" height="60" fill="#fff3e6"/>
             <path d="M0 18 L60 12" stroke="#ffffff" stroke-width="5"/>
             <path d="M18 0 L24 60" stroke="#ffffff" stroke-width="5"/>
             <path d="M44 0 L38 60" stroke="#ffffff" stroke-width="3.5"/>
             <path d="M0 44 L60 48" stroke="#ffffff" stroke-width="3.5"/>
-            <rect x="2" y="24" width="13" height="14" rx="2" fill="#bbf7d0"/>
-            <rect x="44" y="18" width="14" height="22" rx="2" fill="#d1fae5"/>
+            <rect x="2" y="24" width="13" height="14" rx="2" fill="#fed7aa"/>
+            <rect x="44" y="18" width="14" height="22" rx="2" fill="#ffedd5"/>
           </svg>
           <span class="pin-pulse"></span>
           <svg class="map-pin-icon" width="24" height="24" viewBox="0 0 24 24" fill="#ef4444">
@@ -539,7 +599,7 @@
         </div>
         <div class="map-details">
           <div class="map-label">Titik Lokasi Toko</div>
-          <div class="map-address">Pasar Kebon Roek | Ruko Griya Pesona Rinjani A5</div>
+          <div class="map-address">Ruko Griya Pesona Rinjani A5</div>
         </div>
         <div class="map-cta">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
@@ -592,6 +652,7 @@
       </div>
       <div class="modal-body">
         <div id="cartItemsList"></div>
+
         <form id="orderForm" class="form-section" onsubmit="sendToWhatsApp(event)">
           <div class="form-group">
             <label for="custName">Nama Lengkap *</label>
@@ -616,12 +677,51 @@
             <label for="custNotes">Catatan Tambahan (Opsional)</label>
             <input type="text" id="custNotes" placeholder="Contoh: Tolong dipisah plastiknya / kirim jam 2 siang" />
           </div>
+
           <div class="summary-box">
             <div class="summary-row">
               <span>Estimasi Total</span>
               <span id="modalTotalText">Rp 0</span>
             </div>
-            <p class="ongkir-note">*Harga belum termasuk ongkir. Admin akan mengonfirmasi stok, ongkir, serta detail pembayaran di WhatsApp.</p>
+            <p class="ongkir-note">*Harga belum termasuk ongkir. Admin akan mengonfirmasi stok & total akhir di WhatsApp sebelum kamu transfer.</p>
+          </div>
+
+          <!-- INFO REKENING PEMBAYARAN (TEKS BISA DISALIN) -->
+          <div class="bank-box">
+            <div class="bank-box-title">Info Rekening Pembayaran</div>
+            <div class="bank-holder">A/n <strong>Chintya Agustin Mariant</strong></div>
+
+            <div class="bank-row">
+              <div class="bank-meta">
+                <span class="bank-name">Mandiri</span>
+                <span class="bank-num">1610001758858</span>
+              </div>
+              <button type="button" class="btn-copy-rek" onclick="copyRekening('1610001758858', this)">Salin</button>
+            </div>
+
+            <div class="bank-row">
+              <div class="bank-meta">
+                <span class="bank-name">BCA</span>
+                <span class="bank-num">2320245454</span>
+              </div>
+              <button type="button" class="btn-copy-rek" onclick="copyRekening('2320245454', this)">Salin</button>
+            </div>
+
+            <div class="bank-row">
+              <div class="bank-meta">
+                <span class="bank-name">BNI</span>
+                <span class="bank-num">0289811929</span>
+              </div>
+              <button type="button" class="btn-copy-rek" onclick="copyRekening('0289811929', this)">Salin</button>
+            </div>
+
+            <div class="bank-row">
+              <div class="bank-meta">
+                <span class="bank-name">ShopeePay</span>
+                <span class="bank-num">082227776877</span>
+              </div>
+              <button type="button" class="btn-copy-rek" onclick="copyRekening('082227776877', this)">Salin</button>
+            </div>
           </div>
         </form>
       </div>
@@ -647,7 +747,6 @@
   <script>
     /* ============================================================
        PENGATURAN TOKO & LINK GOOGLE SHEETS
-       Tempel URL Web App yang sama dengan struk.html di bawah ini:
        ============================================================ */
     const NOMOR_WA_TOKO = "6282227776877";
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec";
@@ -657,6 +756,28 @@
     let cart = {};
 
     function formatRupiah(angka) { return "Rp " + Number(angka || 0).toLocaleString("id-ID"); }
+
+    async function copyRekening(nomor, btn) {
+      try {
+        await navigator.clipboard.writeText(nomor);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = nomor;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const prev = btn.textContent;
+      btn.textContent = "Tersalin ✓";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove("copied");
+      }, 1800);
+    }
 
     function getStockInfo(item) {
       const hasLimit = item.stock !== "" && item.stock !== null && item.stock !== undefined && !isNaN(Number(item.stock));
@@ -685,7 +806,7 @@
           grid.innerHTML = `<div class="empty-msg">Belum ada produk di tab <strong>Produk</strong> Google Sheets.</div>`;
         }
       } catch (err) {
-        grid.innerHTML = `<div class="empty-msg">Gagal memuat katalog. Pastikan koneksi internet aktif dan Apps Script sudah di-deploy ke versi baru.<br><br><button class="btn-add" onclick="loadProductsFromSheet()">Coba Lagi</button></div>`;
+        grid.innerHTML = `<div class="empty-msg">Gagal memuat katalog. Pastikan koneksi internet aktif dan Apps Script sudah di-deploy.<br><br><button class="btn-add" onclick="loadProductsFromSheet()">Coba Lagi</button></div>`;
       }
     }
 
