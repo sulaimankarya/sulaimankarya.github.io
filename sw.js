@@ -1,6 +1,8 @@
-const CACHE_NAME = "psk-pos-offline-v1";
+const CACHE_NAME = "psk-pos-offline-v2";
 const ASSETS = [
   "./kasir.html",
+  "./manifest.json",
+  "./icon-kasir.svg",
   "./sw.js"
 ];
 
@@ -22,7 +24,6 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  // Jangan cache permintaan API Google Apps Script
   if (event.request.url.includes("script.google.com")) return;
 
   event.respondWith(
