@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kasir POS — P Sulaiman Karya</title>
+  <title>Kasir POS — Sulaiman Karya</title>
   <style>
     :root {
       --primary: #ea580c;
@@ -177,7 +177,7 @@
     }
     .badge-stok.low { color: var(--danger); font-weight: 700; }
 
-    /* CART PANE (Desktop/Tablet Right Sidebar) */
+    /* CART PANE */
     .cart-pane {
       width: 390px;
       background: var(--surface);
@@ -518,7 +518,7 @@
   <!-- TOP HEADER -->
   <header>
     <div class="brand">
-      <h1>P Sulaiman Karya — POS</h1>
+      <h1>Sulaiman Karya — POS</h1>
       <small id="cashierBadge">Kasir: Shift Utama</small>
     </div>
     <div class="header-actions">
@@ -681,17 +681,17 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI UTAMA — SESUAIKAN DENGAN TOKO & APPS SCRIPT ANDA
+    // KONFIGURASI UTAMA — TEMPEL URL APPS SCRIPT ANDA DI BAWAH INI
     // =========================================================================
     const CONFIG = {
       // Tempel URL Web App Google Apps Script Anda di sini.
       // Jika dibiarkan kosong "", sistem berjalan dalam MODE DEMO (data contoh).
       API_URL: "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec",
 
-      STORE_NAME: "P SULAIMAN KARYA",
-      STORE_SUBTITLE: "Belanja Harian & Kebutuhan Anda",
-      STORE_ADDRESS: "sulaimankarya.github.io",
+      // Header & Footer Struk
+      STORE_NAME: "SULAIMAN KARYA",
       STORE_FOOTER: "Terima kasih sudah berbelanja!",
+      STORE_EMOTE: "^_^",
 
       // Ubah ke true kapan saja jika ingin mengaktifkan kunci PIN saat membuka kasir
       REQUIRE_PIN: false,
@@ -709,12 +709,11 @@
 
     // Data contoh untuk uji coba langsung sebelum API_URL diisi
     const DEMO_PRODUCTS = [
-      { id: "P01", nama: "Beras Premium", kategori: "Sembako", harga: 15000, emoji: "🍚", stok: 50, satuan: "kg" },
-      { id: "P02", nama: "Gula Pasir Curah", kategori: "Sembako", harga: 17500, emoji: "🧂", stok: 25, satuan: "kg" },
-      { id: "P03", nama: "Telur Ayam Ras", kategori: "Bahan Pokok", harga: 28000, emoji: "🥚", stok: 18, satuan: "kg" },
-      { id: "P04", nama: "Minyak Goreng 1L", kategori: "Sembako", harga: 18000, emoji: "🫗", stok: 30, satuan: "pcs" },
-      { id: "P05", nama: "Kopi Bubuk Sachet", kategori: "Minuman", harga: 2500, emoji: "☕", stok: 100, satuan: "pcs" },
-      { id: "P06", nama: "Bawang Merah", kategori: "Bumbu", harga: 36000, emoji: "🧅", stok: 12, satuan: "kg" }
+      { id: "P01", nama: "Bakso Sapi Super (1/2 Kg)", kategori: "Bakso 1/2 Kg", harga: 55000, emoji: "🍲", stok: 50, satuan: "pcs" },
+      { id: "P02", nama: "Bakso Urat Sapi (1/2 Kg)", kategori: "Bakso 1/2 Kg", harga: 52500, emoji: "🥩", stok: 25, satuan: "pcs" },
+      { id: "P03", nama: "Daging Giling Sapi", kategori: "Gilingan", harga: 120000, emoji: "🥩", stok: 18, satuan: "kg" },
+      { id: "P04", nama: "Bumbu Bakso", kategori: "Lain-Lain", harga: 7500, emoji: "🧂", stok: 30, satuan: "pcs" },
+      { id: "P05", nama: "Adonan Serba Guna", kategori: "Adonan", harga: 75000, emoji: "🥣", stok: 20, satuan: "kg" }
     ];
 
     // =========================================================================
@@ -902,10 +901,8 @@
 
       const unit = (prod.satuan || "pcs").toLowerCase();
       if (unit === "kg") {
-        // Produk timbangan langsung membuka kalkulator berat cepat
         openQtyModal(prod, -1);
       } else {
-        // Produk satuan langsung +1 agar transaksi sangat cepat
         addToCart(prod, 1, "pcs");
       }
     }
@@ -1099,7 +1096,6 @@
       document.getElementById("mobileBarCount").textContent = `${cart.length} item`;
       document.getElementById("mobileBarTotal").textContent = formatRp(total);
 
-      // Tombol uang pas / pecahan cepat
       const quickCash = document.getElementById("quickCash");
       const suggestions = Array.from(new Set([total, 10000, 20000, 50000, 100000].filter(v => v >= total))).slice(0, 4);
       quickCash.innerHTML = suggestions.map(val => `
@@ -1146,10 +1142,14 @@
       btn.textContent = "Menyimpan transaksi...";
 
       const now = new Date();
-      const idTrx = "POS-" + now.toISOString().replace(/[-:T.Z]/g, "").slice(2, 14);
+      const tglStr = now.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const wktStr = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false });
+      const wktDetik = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      const idTrxWaktu = `${tglStr} ${wktDetik}`;
+
       const payload = {
         action: "transaksi_pos",
-        id_trx: idTrx,
+        id_trx: idTrxWaktu,
         kasir: activeCashier,
         items: cart.map(i => ({ ...i })),
         subtotal: totals.subtotal,
@@ -1162,10 +1162,9 @@
       };
 
       try {
-        let serverRes = { id_trx: idTrx, tanggal: now.toLocaleDateString("id-ID"), waktu: now.toLocaleTimeString("id-ID") };
+        let serverRes = { id_trx: idTrxWaktu, tanggal: tglStr, waktu: wktStr };
 
         if (CONFIG.API_URL) {
-          // Menggunakan text/plain agar terhindar dari CORS preflight Apps Script
           const res = await fetch(CONFIG.API_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1175,18 +1174,15 @@
           if (json.status !== "ok") throw new Error(json.message || "Gagal simpan ke Sheets");
           serverRes = json;
         } else {
-          // Mode Demo: simpan riwayat lokal & kurangi stok sementara
           saveDemoTransaction(payload, serverRes);
         }
 
-        // Update stok di tampilan lokal secara instan
         payload.items.forEach(item => {
           const p = products.find(x => String(x.id) === String(item.id));
           if (p) p.stok = Math.max(0, Number((p.stok - item.qty).toFixed(3)));
         });
         renderProducts();
 
-        // Bangun struk 58mm
         lastReceiptText = buildReceiptText(payload, serverRes);
         document.getElementById("receiptPreview").textContent = lastReceiptText;
         document.getElementById("receiptModal").classList.add("show");
@@ -1220,14 +1216,11 @@
     // =========================================================================
     function buildReceiptText(trx, meta) {
       const sep = "-".repeat(CONFIG.PAPER_WIDTH);
+      const sepThick = "=".repeat(CONFIG.PAPER_WIDTH);
       const lines = [
         centerText(CONFIG.STORE_NAME),
-        centerText(CONFIG.STORE_SUBTITLE),
-        centerText(CONFIG.STORE_ADDRESS),
-        sep,
-        `No   : ${meta.id_trx}`,
-        `Tgl  : ${meta.tanggal} ${meta.waktu}`,
-        `Kasir: ${trx.kasir}`,
+        sepThick,
+        `Tgl : ${meta.tanggal} ${meta.waktu}`,
         sep
       ];
 
@@ -1253,17 +1246,16 @@
       }
       lines.push(sep);
       lines.push(centerText(CONFIG.STORE_FOOTER));
+      lines.push(centerText(CONFIG.STORE_EMOTE));
       lines.push("");
       return lines.join("\n");
     }
 
     function sendToRawBT(plainText) {
-      // ESC/POS: Init printer + teks + potong/gulung 3 baris
       const escInit = "\x1B\x40";
-      const escFeed = "\n\n\n";
+      const escFeed = "\n\n\n\n";
       const raw = escInit + plainText + escFeed;
 
-      // Konversi aman ke Base64 untuk intent RawBT Android
       const bytes = new Uint8Array(raw.length);
       for (let i = 0; i < raw.length; i++) {
         bytes[i] = raw.charCodeAt(i) & 0xFF;
@@ -1272,7 +1264,8 @@
       bytes.forEach(b => binary += String.fromCharCode(b));
       const b64 = btoa(binary);
 
-      window.location.href = "rawbt:base64," + b64;
+      // Menggunakan Intent resmi RawBT agar langsung mencetak isi pesanan di Chrome Android
+      window.location.href = "intent:base64," + b64 + "#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;";
     }
 
     function printLastReceiptRawBT() {
@@ -1304,7 +1297,6 @@
           if (json.status !== "ok") throw new Error(json.message);
           data = json.data;
         } else {
-          // Hitung dari localStorage di Mode Demo
           const today = new Date().toISOString().slice(0, 10);
           const list = JSON.parse(localStorage.getItem("psk_demo_rekap_" + today) || "[]");
           data = {
@@ -1361,7 +1353,6 @@
         centerText(CONFIG.STORE_NAME),
         sep,
         `Tanggal : ${d.tanggal}`,
-        `Kasir   : ${activeCashier}`,
         `Jml Trx : ${d.jumlah_transaksi}`,
         sep,
         padLine("Tunai Laci", formatRp(d.total_tunai)),
@@ -1373,6 +1364,7 @@
         padLine("TOTAL OMZET", formatRp(d.total_omzet)),
         sep,
         centerText("Dicetak: " + new Date().toLocaleTimeString("id-ID")),
+        centerText(CONFIG.STORE_EMOTE),
         ""
       ].join("\n");
 
