@@ -285,7 +285,7 @@
       flex-direction: column;
       gap: 7px;
       overflow-y: auto;
-      max-height: 62dvh;
+      max-height: 64dvh;
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .input-sm {
@@ -326,7 +326,7 @@
       color: var(--primary-dark);
     }
 
-    /* TOMBOL PECAHAN UANG PERMANEN */
+    /* TOMBOL PECAHAN UANG AKUMULATIF */
     .quick-cash {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -353,6 +353,11 @@
       background: #fff7ed;
       border-color: #fdba74;
       color: var(--primary-dark);
+    }
+    .cash-chip.reset {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--danger);
     }
 
     .change-box {
@@ -612,12 +617,13 @@
           <input type="number" id="cashInput" class="input-sm" placeholder="Uang diterima (Rp)" min="0" oninput="renderCartTotals()" style="margin-bottom:6px;font-weight:700;font-size:15px;" />
           <div class="quick-cash" id="quickCash">
             <button type="button" class="cash-chip pas" onclick="setExactCash()">Uang Pas</button>
-            <button type="button" class="cash-chip" onclick="setCash(100000)">100k</button>
-            <button type="button" class="cash-chip" onclick="setCash(50000)">50k</button>
-            <button type="button" class="cash-chip" onclick="setCash(20000)">20k</button>
-            <button type="button" class="cash-chip" onclick="setCash(10000)">10k</button>
-            <button type="button" class="cash-chip" onclick="setCash(5000)">5k</button>
-            <button type="button" class="cash-chip" onclick="setCash(1000)">1k</button>
+            <button type="button" class="cash-chip" onclick="addCash(100000)">+100k</button>
+            <button type="button" class="cash-chip" onclick="addCash(50000)">+50k</button>
+            <button type="button" class="cash-chip" onclick="addCash(20000)">+20k</button>
+            <button type="button" class="cash-chip" onclick="addCash(10000)">+10k</button>
+            <button type="button" class="cash-chip" onclick="addCash(5000)">+5k</button>
+            <button type="button" class="cash-chip" onclick="addCash(1000)">+1k</button>
+            <button type="button" class="cash-chip reset" onclick="resetCash()">Reset</button>
           </div>
           <div class="change-box" id="changeBox" style="margin-top:6px;">
             <span>Kembalian</span>
@@ -729,7 +735,7 @@
       API_URL: "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec",
 
       STORE_NAME: "SULAIMAN KARYA",
-      STORE_FOOTER: "- Terima Kasih -",
+      STORE_FOOTER: "- Terima kasih -",
       STORE_EMOTE: "^_^",
 
       REQUIRE_PIN: false,
@@ -1327,8 +1333,14 @@
       renderCartTotals();
     }
 
-    function setCash(val) {
-      document.getElementById("cashInput").value = val;
+    function addCash(amount) {
+      const current = Number(document.getElementById("cashInput").value) || 0;
+      document.getElementById("cashInput").value = current + amount;
+      renderCartTotals();
+    }
+
+    function resetCash() {
+      document.getElementById("cashInput").value = "";
       renderCartTotals();
     }
 
@@ -1410,7 +1422,7 @@
       const sep = "-".repeat(CONFIG.PAPER_WIDTH);
       const sepThick = "=".repeat(CONFIG.PAPER_WIDTH);
       const lines = [
-        "", // 1 baris spasi di atas header
+        "",
         centerText(CONFIG.STORE_NAME),
         sepThick,
         `Tgl : ${meta.tanggal} ${meta.waktu}`,
