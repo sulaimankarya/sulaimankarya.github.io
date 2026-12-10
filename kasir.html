@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-kasir.svg" type="image/svg+xml" />
   <title>Kasir POS — Sulaiman Karya</title>
   <style>
     :root {
@@ -56,7 +62,7 @@
     }
     .net-pill.pending { background: #fef08a; color: #854d0e; }
 
-    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .btn-header {
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.3);
@@ -564,6 +570,7 @@
       <button class="btn-header" onclick="openShiftModal()">👤 Shift</button>
       <button class="btn-header" onclick="openRekapModal()">📊 Tutup Kasir</button>
       <button class="btn-header" onclick="manualFullSync()">🔄 Sync</button>
+      <button class="btn-header" id="btnFullscreen" onclick="toggleFullscreen()">⛶ Full</button>
     </div>
   </header>
 
@@ -729,7 +736,7 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI UTAMA — TEMPEL URL APPS SCRIPT ANDA DI BAWAH INI
+    // KONFIGURASI UTAMA
     // =========================================================================
     const CONFIG = {
       API_URL: "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec",
@@ -797,7 +804,22 @@
         syncPendingTransactions().then(() => refreshProductsInBackground(false));
       });
       window.addEventListener("offline", updateStatusHeader);
+
+      document.addEventListener("fullscreenchange", () => {
+        const btn = document.getElementById("btnFullscreen");
+        if (btn) btn.textContent = document.fullscreenElement ? "⛶ Keluar" : "⛶ Full";
+      });
     });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast("Gunakan 'Instal aplikasi' di menu Chrome untuk layar penuh permanen.");
+        });
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
 
     function registerOfflineWorker() {
       if ("serviceWorker" in navigator) {
