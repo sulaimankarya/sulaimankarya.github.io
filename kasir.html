@@ -46,7 +46,16 @@
     }
     .brand { display: flex; flex-direction: column; }
     .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
-    .brand small { font-size: 11px; opacity: 0.9; }
+    .brand small { font-size: 11px; opacity: 0.95; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .net-pill {
+      background: rgba(0,0,0,0.22);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10px;
+    }
+    .net-pill.pending { background: #fef08a; color: #854d0e; }
+
     .header-actions { display: flex; gap: 6px; align-items: center; }
     .btn-header {
       background: rgba(255,255,255,0.18);
@@ -270,11 +279,13 @@
     /* CHECKOUT PANEL */
     .cart-footer {
       border-top: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 10px 14px 12px;
       background: #fff;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      overflow-y: auto;
+      max-height: 62dvh;
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .input-sm {
@@ -314,16 +325,36 @@
       border-color: var(--primary);
       color: var(--primary-dark);
     }
-    .quick-cash { display: flex; gap: 6px; flex-wrap: wrap; }
-    .cash-chip {
-      padding: 5px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #f8fafc;
-      cursor: pointer;
+
+    /* TOMBOL PECAHAN UANG PERMANEN */
+    .quick-cash {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
     }
+    .cash-chip {
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+    }
+    .cash-chip:active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .cash-chip.pas {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: var(--primary-dark);
+    }
+
     .change-box {
       display: flex;
       justify-content: space-between;
@@ -519,12 +550,15 @@
   <header>
     <div class="brand">
       <h1>Sulaiman Karya — POS</h1>
-      <small id="cashierBadge">Kasir: Shift Utama</small>
+      <small>
+        <span id="cashierNameLabel">Shift Utama</span>
+        <span class="net-pill" id="syncStatusPill">Memuat...</span>
+      </small>
     </div>
     <div class="header-actions">
       <button class="btn-header" onclick="openShiftModal()">👤 Shift</button>
       <button class="btn-header" onclick="openRekapModal()">📊 Tutup Kasir</button>
-      <button class="btn-header" onclick="loadProducts(true)">🔄 Sync</button>
+      <button class="btn-header" onclick="manualFullSync()">🔄 Sync</button>
     </div>
   </header>
 
@@ -576,7 +610,15 @@
 
         <div id="cashSection">
           <input type="number" id="cashInput" class="input-sm" placeholder="Uang diterima (Rp)" min="0" oninput="renderCartTotals()" style="margin-bottom:6px;font-weight:700;font-size:15px;" />
-          <div class="quick-cash" id="quickCash"></div>
+          <div class="quick-cash" id="quickCash">
+            <button type="button" class="cash-chip pas" onclick="setExactCash()">Uang Pas</button>
+            <button type="button" class="cash-chip" onclick="setCash(100000)">100k</button>
+            <button type="button" class="cash-chip" onclick="setCash(50000)">50k</button>
+            <button type="button" class="cash-chip" onclick="setCash(20000)">20k</button>
+            <button type="button" class="cash-chip" onclick="setCash(10000)">10k</button>
+            <button type="button" class="cash-chip" onclick="setCash(5000)">5k</button>
+            <button type="button" class="cash-chip" onclick="setCash(1000)">1k</button>
+          </div>
           <div class="change-box" id="changeBox" style="margin-top:6px;">
             <span>Kembalian</span>
             <span id="changeText">Rp0</span>
@@ -684,30 +726,30 @@
     // KONFIGURASI UTAMA — TEMPEL URL APPS SCRIPT ANDA DI BAWAH INI
     // =========================================================================
     const CONFIG = {
-      // Tempel URL Web App Google Apps Script Anda di sini.
-      // Jika dibiarkan kosong "", sistem berjalan dalam MODE DEMO (data contoh).
       API_URL: "https://script.google.com/macros/s/AKfycbylp7iH2WzLYpt6CXVxAT2J2eHo26ODpc4N8wIsVLftI7Ja7hJfK4OyANOLct-rtw8Umg/exec",
 
-      // Header & Footer Struk
       STORE_NAME: "SULAIMAN KARYA",
-      STORE_FOOTER: "Terima Kasih sudah berbelanja!",
+      STORE_FOOTER: "- Terima Kasih -",
       STORE_EMOTE: "^_^",
 
-      // Ubah ke true kapan saja jika ingin mengaktifkan kunci PIN saat membuka kasir
       REQUIRE_PIN: false,
 
-      // Daftar pegawai & PIN (siap pakai)
       CASHIERS: [
         { name: "Kasir Utama", pin: "1234" },
         { name: "Shift Pagi", pin: "1111" },
         { name: "Shift Sore", pin: "2222" }
       ],
 
-      // Lebar karakter kertas thermal 58mm (umumnya 32 karakter)
       PAPER_WIDTH: 32
     };
 
-    // Data contoh untuk uji coba langsung sebelum API_URL diisi
+    const STORAGE_KEYS = {
+      PRODUCTS: "psk_pos_products_cache_v1",
+      PENDING_TRX: "psk_pos_pending_trx_v1",
+      LOCAL_LOG: "psk_pos_local_log_v1",
+      CASHIER: "psk_cashier"
+    };
+
     const DEMO_PRODUCTS = [
       { id: "P01", nama: "Bakso Sapi Super (1/2 Kg)", kategori: "Bakso 1/2 Kg", harga: 55000, emoji: "🍲", stok: 50, satuan: "pcs" },
       { id: "P02", nama: "Bakso Urat Sapi (1/2 Kg)", kategori: "Bakso 1/2 Kg", harga: 52500, emoji: "🥩", stok: 25, satuan: "pcs" },
@@ -723,25 +765,39 @@
     let cart = [];
     let selectedCategory = "Semua";
     let paymentMethod = "Tunai";
-    let activeCashier = localStorage.getItem("psk_cashier") || CONFIG.CASHIERS[0].name;
+    let activeCashier = localStorage.getItem(STORAGE_KEYS.CASHIER) || CONFIG.CASHIERS[0].name;
     let activeQtyProduct = null;
     let editingCartIndex = -1;
     let lastReceiptText = "";
     let lastClosingData = null;
+    let isSyncing = false;
 
     // =========================================================================
-    // INISIALISASI
+    // INISIALISASI INSTAN (OFFLINE-FIRST)
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
+      registerOfflineWorker();
       populateCashierSelect();
-      updateCashierBadge();
+      updateStatusHeader();
 
       if (CONFIG.REQUIRE_PIN && !sessionStorage.getItem("psk_unlocked")) {
         openShiftModal(true);
       }
 
-      loadProducts(false);
+      loadProductsInstant();
+
+      window.addEventListener("online", () => {
+        updateStatusHeader();
+        syncPendingTransactions().then(() => refreshProductsInBackground(false));
+      });
+      window.addEventListener("offline", updateStatusHeader);
     });
+
+    function registerOfflineWorker() {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -769,6 +825,197 @@
     }
 
     // =========================================================================
+    // MANAJEMEN LOCAL STORAGE & ANTREAN OFFLINE
+    // =========================================================================
+    function getCachedProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveCachedProducts(list) {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(list));
+    }
+
+    function getPendingQueue() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PENDING_TRX);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePendingQueue(queue) {
+      localStorage.setItem(STORAGE_KEYS.PENDING_TRX, JSON.stringify(queue));
+      updateStatusHeader();
+    }
+
+    function appendLocalDailyLog(entry) {
+      const today = getTodayDateStr();
+      const key = STORAGE_KEYS.LOCAL_LOG + "_" + today;
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(key) || "[]");
+      } catch (e) {
+        list = [];
+      }
+      list.push(entry);
+      localStorage.setItem(key, JSON.stringify(list));
+    }
+
+    function getLocalDailyLog() {
+      const today = getTodayDateStr();
+      const key = STORAGE_KEYS.LOCAL_LOG + "_" + today;
+      try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function getTodayDateStr() {
+      const now = new Date();
+      const d = String(now.getDate()).padStart(2, "0");
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const y = now.getFullYear();
+      return `${d}/${m}/${y}`;
+    }
+
+    function updateStatusHeader() {
+      document.getElementById("cashierNameLabel").textContent = activeCashier;
+      const pill = document.getElementById("syncStatusPill");
+      const pendingCount = getPendingQueue().length;
+
+      if (!CONFIG.API_URL) {
+        pill.textContent = "Mode Lokal";
+        pill.classList.remove("pending");
+        return;
+      }
+
+      if (pendingCount > 0) {
+        pill.textContent = navigator.onLine
+          ? `🔄 Mengirim ${pendingCount} transaksi...`
+          : `🟠 Offline • ${pendingCount} antre`;
+        pill.classList.add("pending");
+      } else if (!navigator.onLine) {
+        pill.textContent = "🟠 Mode Offline";
+        pill.classList.add("pending");
+      } else {
+        pill.textContent = "🟢 Online";
+        pill.classList.remove("pending");
+      }
+    }
+
+    // =========================================================================
+    // MUAT PRODUK INSTAN + SINKRONISASI LATAR BELAKANG
+    // =========================================================================
+    function loadProductsInstant() {
+      const cached = getCachedProducts();
+
+      if (cached && cached.length > 0) {
+        products = cached;
+        renderCategories();
+        renderProducts();
+      } else if (!CONFIG.API_URL) {
+        products = JSON.parse(JSON.stringify(DEMO_PRODUCTS));
+        saveCachedProducts(products);
+        renderCategories();
+        renderProducts();
+        return;
+      } else {
+        document.getElementById("productGrid").innerHTML =
+          `<div style="grid-column:1/-1;text-align:center;padding:30px;color:#64748b;">Mengunduh katalog pertama kali...</div>`;
+      }
+
+      if (CONFIG.API_URL && navigator.onLine) {
+        syncPendingTransactions().then(() => refreshProductsInBackground(false));
+      }
+    }
+
+    async function refreshProductsInBackground(showNotify) {
+      if (!CONFIG.API_URL || !navigator.onLine) {
+        if (showNotify) showToast("Sedang offline. Menggunakan data lokal.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${CONFIG.API_URL}?action=produk`);
+        const json = await res.json();
+        if (json.status === "ok" && Array.isArray(json.data)) {
+          const pending = getPendingQueue();
+          const serverProducts = json.data;
+          pending.forEach(trx => {
+            (trx.items || []).forEach(it => {
+              const p = serverProducts.find(x => String(x.id) === String(it.id));
+              if (p) p.stok = Math.max(0, Number((p.stok - it.qty).toFixed(3)));
+            });
+          });
+
+          products = serverProducts;
+          saveCachedProducts(products);
+          renderCategories();
+          renderProducts();
+          if (showNotify) showToast(`Sinkronisasi selesai (${products.length} produk)`);
+        }
+      } catch (err) {
+        if (showNotify) showToast("Gagal sync internet, tetap pakai data lokal.");
+      }
+    }
+
+    async function syncPendingTransactions() {
+      if (!CONFIG.API_URL || !navigator.onLine || isSyncing) return;
+      let queue = getPendingQueue();
+      if (queue.length === 0) return;
+
+      isSyncing = true;
+      updateStatusHeader();
+
+      const remaining = [];
+      for (let i = 0; i < queue.length; i++) {
+        const trx = queue[i];
+        try {
+          const res = await fetch(CONFIG.API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(trx)
+          });
+          const json = await res.json();
+          if (json.status !== "ok") {
+            remaining.push(trx);
+          }
+        } catch (err) {
+          remaining.push(trx);
+        }
+      }
+
+      savePendingQueue(remaining);
+      isSyncing = false;
+      updateStatusHeader();
+
+      if (remaining.length === 0) {
+        showToast("Semua transaksi offline berhasil masuk ke Google Sheets!");
+      }
+    }
+
+    async function manualFullSync() {
+      if (!CONFIG.API_URL) {
+        showToast("Mode Lokal aktif (API_URL belum diisi).");
+        return;
+      }
+      if (!navigator.onLine) {
+        showToast("Tidak ada internet. Data aman di memori HP.");
+        return;
+      }
+      showToast("Menyinkronkan data...");
+      await syncPendingTransactions();
+      await refreshProductsInBackground(true);
+    }
+
+    // =========================================================================
     // SHIFT & PIN KASIR
     // =========================================================================
     function populateCashierSelect() {
@@ -776,11 +1023,6 @@
       sel.innerHTML = CONFIG.CASHIERS.map(c =>
         `<option value="${c.name}" ${c.name === activeCashier ? "selected" : ""}>${c.name}</option>`
       ).join("");
-    }
-
-    function updateCashierBadge() {
-      const modeText = CONFIG.API_URL ? "Online Sheets" : "Mode Demo";
-      document.getElementById("cashierBadge").textContent = `Kasir: ${activeCashier} • ${modeText}`;
     }
 
     function openShiftModal(forced = false) {
@@ -803,43 +1045,15 @@
         sessionStorage.setItem("psk_unlocked", "1");
       }
       activeCashier = chosen;
-      localStorage.setItem("psk_cashier", activeCashier);
-      updateCashierBadge();
+      localStorage.setItem(STORAGE_KEYS.CASHIER, activeCashier);
+      updateStatusHeader();
       closeModal("shiftModal");
       showToast(`Aktif sebagai ${activeCashier}`);
     }
 
     // =========================================================================
-    // AMBIL DATA PRODUK DARI GOOGLE SHEETS
+    // KATALOG & KATEGORI
     // =========================================================================
-    async function loadProducts(forceNotify) {
-      const grid = document.getElementById("productGrid");
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:#64748b;">Memuat daftar produk...</div>`;
-
-      if (!CONFIG.API_URL) {
-        products = JSON.parse(JSON.stringify(DEMO_PRODUCTS));
-        renderCategories();
-        renderProducts();
-        if (forceNotify) showToast("Mode Demo: produk contoh dimuat.");
-        return;
-      }
-
-      try {
-        const res = await fetch(`${CONFIG.API_URL}?action=produk`);
-        const json = await res.json();
-        if (json.status === "ok") {
-          products = json.data;
-          renderCategories();
-          renderProducts();
-          if (forceNotify) showToast(`Sinkronisasi selesai (${products.length} produk)`);
-        } else {
-          throw new Error(json.message || "Gagal memuat produk");
-        }
-      } catch (err) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#dc2626;">Gagal memuat produk: ${err.message}</div>`;
-      }
-    }
-
     function renderCategories() {
       const cats = ["Semua", ...new Set(products.map(p => p.kategori || "Lainnya"))];
       const bar = document.getElementById("categoryBar");
@@ -1096,12 +1310,6 @@
       document.getElementById("mobileBarCount").textContent = `${cart.length} item`;
       document.getElementById("mobileBarTotal").textContent = formatRp(total);
 
-      const quickCash = document.getElementById("quickCash");
-      const suggestions = Array.from(new Set([total, 10000, 20000, 50000, 100000].filter(v => v >= total))).slice(0, 4);
-      quickCash.innerHTML = suggestions.map(val => `
-        <button type="button" class="cash-chip" onclick="setCash(${val})">${val === total ? "Uang Pas" : formatRp(val)}</button>
-      `).join("");
-
       const changeBox = document.getElementById("changeBox");
       const changeText = document.getElementById("changeText");
       if (kembalian < 0) {
@@ -1111,6 +1319,12 @@
         changeBox.classList.remove("kurang");
         changeText.textContent = formatRp(kembalian);
       }
+    }
+
+    function setExactCash() {
+      const { total } = getCartTotals();
+      document.getElementById("cashInput").value = total;
+      renderCartTotals();
     }
 
     function setCash(val) {
@@ -1123,9 +1337,9 @@
     }
 
     // =========================================================================
-    // PROSES CHECKOUT -> GOOGLE SHEETS + STRUK
+    // CHECKOUT INSTAN (SIMPAN KE LOCAL STORAGE DULU, KIRIM SHEETS DI LATAR BELAKANG)
     // =========================================================================
-    async function processCheckout() {
+    function processCheckout() {
       if (!cart.length) {
         showToast("Keranjang masih kosong.");
         return;
@@ -1137,12 +1351,8 @@
         return;
       }
 
-      const btn = document.getElementById("btnCheckout");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan transaksi...";
-
       const now = new Date();
-      const tglStr = now.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const tglStr = getTodayDateStr();
       const wktStr = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false });
       const wktDetik = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
       const idTrxWaktu = `${tglStr} ${wktDetik}`;
@@ -1161,64 +1371,46 @@
         catatan: document.getElementById("noteInput").value.trim()
       };
 
-      try {
-        let serverRes = { id_trx: idTrxWaktu, tanggal: tglStr, waktu: wktStr };
+      payload.items.forEach(item => {
+        const p = products.find(x => String(x.id) === String(item.id));
+        if (p) p.stok = Math.max(0, Number((p.stok - item.qty).toFixed(3)));
+      });
+      saveCachedProducts(products);
+      renderProducts();
 
-        if (CONFIG.API_URL) {
-          const res = await fetch(CONFIG.API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-          const json = await res.json();
-          if (json.status !== "ok") throw new Error(json.message || "Gagal simpan ke Sheets");
-          serverRes = json;
-        } else {
-          saveDemoTransaction(payload, serverRes);
-        }
-
-        payload.items.forEach(item => {
-          const p = products.find(x => String(x.id) === String(item.id));
-          if (p) p.stok = Math.max(0, Number((p.stok - item.qty).toFixed(3)));
-        });
-        renderProducts();
-
-        lastReceiptText = buildReceiptText(payload, serverRes);
-        document.getElementById("receiptPreview").textContent = lastReceiptText;
-        document.getElementById("receiptModal").classList.add("show");
-
-        clearCart();
-        toggleMobileCart(false);
-      } catch (err) {
-        showToast("Error: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "BAYAR & CETAK STRUK";
-      }
-    }
-
-    function saveDemoTransaction(payload, meta) {
-      const key = "psk_demo_rekap_" + new Date().toISOString().slice(0, 10);
-      const list = JSON.parse(localStorage.getItem(key) || "[]");
-      list.push({
-        id_trx: meta.id_trx,
-        waktu: meta.waktu,
+      appendLocalDailyLog({
+        id_trx: idTrxWaktu,
+        waktu: wktStr,
         sumber: "Kasir Toko",
         kasir: payload.kasir,
         metode: payload.metode,
         total: payload.total
       });
-      localStorage.setItem(key, JSON.stringify(list));
+
+      if (CONFIG.API_URL) {
+        const queue = getPendingQueue();
+        queue.push(payload);
+        savePendingQueue(queue);
+        syncPendingTransactions();
+      }
+
+      const meta = { id_trx: idTrxWaktu, tanggal: tglStr, waktu: wktStr };
+      lastReceiptText = buildReceiptText(payload, meta);
+      document.getElementById("receiptPreview").textContent = lastReceiptText;
+      document.getElementById("receiptModal").classList.add("show");
+
+      clearCart();
+      toggleMobileCart(false);
     }
 
     // =========================================================================
-    // FORMAT STRUK 58mm & CETAK RAWBT
+    // FORMAT STRUK 58mm & CETAK RAWBT (HEMAT KERTAS)
     // =========================================================================
-function buildReceiptText(trx, meta) {
+    function buildReceiptText(trx, meta) {
       const sep = "-".repeat(CONFIG.PAPER_WIDTH);
       const sepThick = "=".repeat(CONFIG.PAPER_WIDTH);
       const lines = [
-        "", // 1 baris spasi kosong di atas header
+        "", // 1 baris spasi di atas header
         centerText(CONFIG.STORE_NAME),
         sepThick,
         `Tgl : ${meta.tanggal} ${meta.waktu}`,
@@ -1253,7 +1445,7 @@ function buildReceiptText(trx, meta) {
 
     function sendToRawBT(plainText) {
       const escInit = "\x1B\x40";
-      const escFeed = "\n"; // Cukup 1 baris akhir agar hemat kertas
+      const escFeed = "\n";
       const raw = escInit + plainText + escFeed;
 
       const bytes = new Uint8Array(raw.length);
@@ -1281,66 +1473,81 @@ function buildReceiptText(trx, meta) {
     }
 
     // =========================================================================
-    // RINGKASAN TUTUP KASIR HARIAN
+    // RINGKASAN TUTUP KASIR HARIAN (ONLINE + OFFLINE)
     // =========================================================================
     async function openRekapModal() {
       const box = document.getElementById("rekapContent");
-      box.innerHTML = "Mengambil data rekap hari ini...";
       document.getElementById("rekapModal").classList.add("show");
 
-      try {
-        let data;
-        if (CONFIG.API_URL) {
+      const today = getTodayDateStr();
+      const localList = getLocalDailyLog();
+      const pendingList = getPendingQueue();
+
+      let data = {
+        tanggal: today,
+        jumlah_transaksi: localList.length,
+        total_omzet: localList.reduce((s, x) => s + x.total, 0),
+        total_tunai: localList.filter(x => x.metode === "Tunai").reduce((s, x) => s + x.total, 0),
+        total_nontunai: localList.filter(x => x.metode !== "Tunai").reduce((s, x) => s + x.total, 0),
+        kasir_toko: localList.reduce((s, x) => s + x.total, 0),
+        online_wa: 0
+      };
+
+      renderRekapUI(box, data, !navigator.onLine);
+
+      if (CONFIG.API_URL && navigator.onLine) {
+        try {
+          if (pendingList.length > 0) await syncPendingTransactions();
           const res = await fetch(`${CONFIG.API_URL}?action=rekap_hari_ini`);
           const json = await res.json();
-          if (json.status !== "ok") throw new Error(json.message);
-          data = json.data;
-        } else {
-          const today = new Date().toISOString().slice(0, 10);
-          const list = JSON.parse(localStorage.getItem("psk_demo_rekap_" + today) || "[]");
-          data = {
-            tanggal: today,
-            jumlah_transaksi: list.length,
-            total_omzet: list.reduce((s, x) => s + x.total, 0),
-            total_tunai: list.filter(x => x.metode === "Tunai").reduce((s, x) => s + x.total, 0),
-            total_nontunai: list.filter(x => x.metode !== "Tunai").reduce((s, x) => s + x.total, 0),
-            kasir_toko: list.reduce((s, x) => s + x.total, 0),
-            online_wa: 0,
-            transaksi: list
-          };
-        }
-
-        lastClosingData = data;
-        box.innerHTML = `
-          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-            Tanggal: <strong>${data.tanggal}</strong> • Total ${data.jumlah_transaksi} transaksi
-          </div>
-          <div class="rekap-grid">
-            <div class="stat-card highlight">
-              <small>💵 Tunai di Laci</small>
-              <strong>${formatRp(data.total_tunai)}</strong>
-            </div>
-            <div class="stat-card">
-              <small>📱 Non-Tunai (QRIS/TF)</small>
-              <strong>${formatRp(data.total_nontunai)}</strong>
-            </div>
-            <div class="stat-card">
-              <small>🏪 Kasir Toko</small>
-              <strong>${formatRp(data.kasir_toko)}</strong>
-            </div>
-            <div class="stat-card">
-              <small>💬 Online WA</small>
-              <strong>${formatRp(data.online_wa)}</strong>
-            </div>
-          </div>
-          <div class="summary-total" style="margin-bottom:8px;">
-            <span>Total Omzet</span>
-            <span>${formatRp(data.total_omzet)}</span>
-          </div>
-        `;
-      } catch (err) {
-        box.innerHTML = `<div style="color:#dc2626;">Gagal memuat rekap: ${err.message}</div>`;
+          if (json.status === "ok" && json.data) {
+            data = json.data;
+            const stillPending = getPendingQueue();
+            stillPending.forEach(p => {
+              data.jumlah_transaksi++;
+              data.total_omzet += p.total;
+              data.kasir_toko += p.total;
+              if (p.metode === "Tunai") data.total_tunai += p.total;
+              else data.total_nontunai += p.total;
+            });
+            renderRekapUI(box, data, false);
+          }
+        } catch (e) {}
       }
+    }
+
+    function renderRekapUI(box, data, isOfflineMode) {
+      lastClosingData = data;
+      const badge = isOfflineMode
+        ? `<span style="color:#b45309;font-weight:700;"> (Data Lokal Offline)</span>`
+        : "";
+      box.innerHTML = `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Tanggal: <strong>${data.tanggal}</strong> • Total ${data.jumlah_transaksi} transaksi${badge}
+        </div>
+        <div class="rekap-grid">
+          <div class="stat-card highlight">
+            <small>💵 Tunai di Laci</small>
+            <strong>${formatRp(data.total_tunai)}</strong>
+          </div>
+          <div class="stat-card">
+            <small>📱 Non-Tunai (QRIS/TF)</small>
+            <strong>${formatRp(data.total_nontunai)}</strong>
+          </div>
+          <div class="stat-card">
+            <small>🏪 Kasir Toko</small>
+            <strong>${formatRp(data.kasir_toko)}</strong>
+          </div>
+          <div class="stat-card">
+            <small>💬 Online WA</small>
+            <strong>${formatRp(data.online_wa)}</strong>
+          </div>
+        </div>
+        <div class="summary-total" style="margin-bottom:8px;">
+          <span>Total Omzet</span>
+          <span>${formatRp(data.total_omzet)}</span>
+        </div>
+      `;
     }
 
     function printClosingRawBT() {
@@ -1348,6 +1555,7 @@ function buildReceiptText(trx, meta) {
       const d = lastClosingData;
       const sep = "-".repeat(CONFIG.PAPER_WIDTH);
       const txt = [
+        "",
         centerText("LAPORAN TUTUP KASIR"),
         centerText(CONFIG.STORE_NAME),
         sep,
@@ -1363,8 +1571,7 @@ function buildReceiptText(trx, meta) {
         padLine("TOTAL OMZET", formatRp(d.total_omzet)),
         sep,
         centerText("Dicetak: " + new Date().toLocaleTimeString("id-ID")),
-        centerText(CONFIG.STORE_EMOTE),
-        ""
+        centerText(CONFIG.STORE_EMOTE)
       ].join("\n");
 
       sendToRawBT(txt);
