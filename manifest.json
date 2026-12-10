@@ -1,0 +1,17 @@
+{
+  "name": "Kasir POS — Sulaiman Karya",
+  "short_name": "Kasir SK",
+  "start_url": "./kasir.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "./icon-kasir.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
